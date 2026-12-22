@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>EletroSim Pro — Comandos Elétricos e CLP</title>
+  <meta name="description" content="Simulador interativo de comandos elétricos (IEC 60617), central duplex de ar medicinal (ABNT NBR 12188) e programação Ladder CLP.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-512.png">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-card: #131f35;
+      --bg-panel: #1a2942;
+      --border: #2a3d5c;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #0ea5e9;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    button, select, input { font-family: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px;
+      background: rgba(11, 18, 32, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      color: var(--cyan); font-weight: 700; font-size: 13px;
+      padding: 8px 12px; border-radius: 10px; cursor: pointer;
+      min-height: 40px; white-space: nowrap;
+    }
+    .btn-back:active { transform: scale(0.97); background: #223554; }
+    .topbar-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-pill {
+      font-size: 11px; font-weight: 700; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--muted);
+      white-space: nowrap; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .status-pill.run { background: rgba(34,197,94,0.16); color: #4ade80; border-color: rgba(34,197,94,0.45); }
+    .status-pill.warn { background: rgba(245,158,11,0.16); color: #fbbf24; border-color: rgba(245,158,11,0.45); }
+    .status-pill.err { background: rgba(239,68,68,0.18); color: #f87171; border-color: rgba(239,68,68,0.5); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 14px; padding-bottom: 36px; }
+
+    .hero {
+      background: linear-gradient(135deg, #10203a 0%, #0d1729 100%);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-logo {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: #0b1324; border: 1px solid rgba(56,189,248,0.45);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .hero h1 { margin: 0; font-size: 20px; letter-spacing: -0.2px; }
+    .hero p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .hub-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; cursor: pointer; transition: border-color 0.15s, transform 0.12s;
+      display: flex; flex-direction: column; gap: 10px; text-align: left;
+    }
+    .hub-card:hover { border-color: var(--cyan); }
+    .hub-card:active { transform: scale(0.985); }
+    .hub-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hub-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(56,189,248,0.14); color: var(--cyan); letter-spacing: 0.3px; }
+    .hub-badge.amber { background: rgba(245,158,11,0.16); color: #fbbf24; }
+    .hub-badge.green { background: rgba(34,197,94,0.16); color: #4ade80; }
+    .hub-badge.purple { background: rgba(168,85,247,0.16); color: #c084fc; }
+    .hub-card h2 { margin: 0; font-size: 16px; color: #f8fafc; }
+    .hub-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .hub-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .hub-tag { font-size: 11px; color: #cbd5e1; background: var(--bg-panel); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); }
+    .install-banner {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(14,165,233,0.12); border: 1px solid rgba(56,189,248,0.35);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .card-title { font-size: 13.5px; font-weight: 700; color: #f1f5f9; text-transform: uppercase; letter-spacing: 0.5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 8px 14px; border-radius: 10px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-panel); color: var(--text);
+      transition: transform 0.08s, background 0.15s, border-color 0.15s; user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-green { background: #15803d; border-color: #22c55e; color: #fff; }
+    .btn-green:active { background: #166534; }
+    .btn-red { background: #b91c1c; border-color: #ef4444; color: #fff; }
+    .btn-red:active { background: #991b1b; }
+    .btn-amber { background: #b45309; border-color: #f59e0b; color: #fff; }
+    .btn-cyan { background: #0369a1; border-color: #38bdf8; color: #fff; }
+    .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-toggle.active { background: rgba(34,197,94,0.2); border-color: var(--green); color: #86efac; }
+    .btn-toggle.tripped { background: rgba(239,68,68,0.22); border-color: var(--red); color: #fca5a5; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .metric { background: #0d1729; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .metric-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .metric-val { font-size: 19px; font-weight: 800; color: #f8fafc; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .metric-sub { font-size: 11px; color: var(--cyan); margin-top: 2px; }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+    .ctrl-group label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .ctrl-group select, .ctrl-group input[type="number"] {
+      background: #0d1729; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; min-height: 40px; font-size: 13px; color: #f8fafc;
+    }
+
+    .lamps { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .lamp { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #334155; border: 1px solid #475569; transition: background 0.15s, box-shadow 0.15s; }
+    .dot.on-green { background: #22c55e; box-shadow: 0 0 10px #22c55e; border-color: #86efac; }
+    .dot.on-amber { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; border-color: #fde68a; }
+    .dot.on-red { background: #ef4444; box-shadow: 0 0 10px #ef4444; border-color: #fca5a5; }
+    .dot.on-cyan { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; border-color: #bae6fd; }
+
+    .svg-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .svg-viewport {
+      position: relative; width: 100%; height: 380px;
+      background: #09101d; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; touch-action: none; cursor: grab;
+    }
+    .svg-viewport:active { cursor: grabbing; }
+    .svg-viewport.expanded { position: fixed; inset: 0; z-index: 999; height: 100vh !important; border-radius: 0; border: none; }
+    .svg-stage { width: 100%; height: 100%; transform-origin: 0 0; display: flex; align-items: center; justify-content: center; }
+    .svg-stage svg { width: 100%; height: 100%; display: block; }
+    .close-fullscreen { position: fixed; top: 12px; right: 12px; z-index: 1001; display: none; }
+    .svg-viewport.expanded .close-fullscreen { display: inline-flex; }
+    .comp-hit { cursor: pointer; }
+    .comp-hit:hover { filter: brightness(1.25); }
+
+    .inspector {
+      margin-top: 10px; background: #0d1729;
+      border: 1px solid rgba(56,189,248,0.35); border-left: 4px solid var(--cyan);
+      border-radius: 10px; padding: 10px 12px; font-size: 12.5px;
+    }
+    .inspector-title { font-weight: 800; color: var(--cyan); margin-bottom: 3px; }
+    .inspector-body { color: #cbd5e1; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1; min-width: 90px; min-height: 40px;
+      background: #0d1729; border: 1px solid var(--border); border-radius: 10px;
+      color: var(--muted); font-weight: 700; font-size: 12.5px; cursor: pointer; padding: 6px 10px;
+    }
+    .tab-btn.active { background: rgba(56,189,248,0.16); border-color: var(--cyan); color: #f8fafc; }
+
+    .chart-box { width: 100%; background: #09101d; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+    canvas { width: 100%; height: 185px; display: block; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #0d1729; color: var(--cyan); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    code { background: rgba(56,189,248,0.12); color: #7dd3fc; padding: 2px 5px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+    .btn-emerg { background: #991b1b; border: 2px solid #fca5a5; color: #fff; }
+    .btn-emerg.latched { background: #ef4444; animation: pulseRed 1.2s infinite; }
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+    }
+
+    .plc-box {
+      background: #0d1729; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-items: center;
+    }
+    .plc-io-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .io-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 6px; background: #16233a;
+      border: 1px solid var(--border); font-size: 11px; font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .io-chip.on { border-color: var(--green); background: rgba(34,197,94,0.16); color: #86efac; }
+    .io-chip.err { border-color: var(--red); background: rgba(239,68,68,0.18); color: #fca5a5; }
+
+    .gauge-track { width: 100%; height: 18px; background: #09101d; border-radius: 999px; border: 1px solid var(--border); overflow: hidden; position: relative; }
+    .gauge-fill { height: 100%; background: linear-gradient(90deg, #ef4444 0%, #f59e0b 45%, #22c55e 75%, #38bdf8 100%); transition: width 0.1s linear; }
+
+    .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btnBack" class="btn-back hidden" onclick="openView('home')">← Menu</button>
+      <div id="topbarTitle" class="topbar-title">EletroSim Pro</div>
+    </div>
+    <div id="topbarStatus" class="status-pill">OFFLINE PRONTO</div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== VIEW: HOME HUB ==================== -->
+    <section id="view-home">
+      <div class="hero">
+        <div class="hero-logo">
+          <svg viewBox="0 0 100 100" width="42" height="42">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="4"/>
+            <polygon points="50,16 80,70 20,70" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linejoin="round"/>
+            <line x1="50" y1="52" x2="50" y2="20" stroke="#f59e0b" stroke-width="3.5"/>
+            <line x1="50" y1="52" x2="76" y2="68" stroke="#f59e0b" stroke-width="3.5"/>
+            <line x1="50" y1="52" x2="24" y2="68" stroke="#f59e0b" stroke-width="3.5"/>
+            <circle cx="50" cy="52" r="11" fill="#0b1324" stroke="#f59e0b" stroke-width="3"/>
+            <polygon points="52,44 45,53 50,53 48,60 55,51 50,51" fill="#facc15"/>
+          </svg>
+        </div>
+        <div>
+          <h1>EletroSim Pro</h1>
+          <p>Simuladores interativos de Comandos Elétricos (IEC 60617), Centrais Duplex (NBR 12188) e CLP Ladder.</p>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <button class="hub-card" onclick="openView('rev')">
+          <div class="hub-card-top">
+            <span class="hub-badge">MÓDULO 01</span>
+            <span class="hub-tag">IEC 60617</span>
+          </div>
+          <h2>Partida Direta com Reversão</h2>
+          <p>Inversão de fase (L1↔L3) com intertravamento elétrico entre K1 e K2, proteção térmica FT1 e diagrama com zoom.</p>
+          <div class="hub-tags">
+            <span class="hub-tag">Força + Comando</span>
+            <span class="hub-tag">Intertravamento</span>
+            <span class="hub-tag">Inspetor Técnico</span>
+          </div>
+        </button>
+
+        <button class="hub-card" onclick="openView('yd')">
+          <div class="hub-card-top">
+            <span class="hub-badge amber">MÓDULO 02</span>
+            <span class="hub-tag">IEC 60617</span>
+          </div>
+          <h2>Partida Estrela-Triângulo (Y-Δ)</h2>
+          <p>Comutação temporizada com tempo morto de 120 ms, gráfico Corrente × Tempo ao vivo, caixa de 6 pontas e ajuste FT1.</p>
+          <div class="hub-tags">
+            <span class="hub-tag">5 a 50 CV</span>
+            <span class="hub-tag">Gráfico I × t</span>
+            <span class="hub-tag">Caixa 6 Pontas</span>
+          </div>
+        </button>
+
+        <button class="hub-card" onclick="openView('duplex')">
+          <div class="hub-card-top">
+            <span class="hub-badge green">MÓDULO 03</span>
+            <span class="hub-tag">ABNT NBR 12188</span>
+          </div>
+          <h2>Central Duplex Ar Medicinal</h2>
+          <p>Revezamento automático M1/M2, cascata em P2 com bloqueio anti-pico KT-BLQ (4s), transferência por falha, sinótico e Ladder.</p>
+          <div class="hub-tags">
+            <span class="hub-tag">Sinótico</span>
+            <span class="hub-tag">Diagrama IEC</span>
+            <span class="hub-tag">Ladder ao Vivo</span>
+          </div>
+        </button>
+
+        <button class="hub-card" onclick="openView('clp')">
+          <div class="hub-card-top">
+            <span class="hub-badge purple">MÓDULO 04</span>
+            <span class="hub-tag">IEC 61131-3</span>
+          </div>
+          <h2>CLP Ladder — Projeto BS262</h2>
+          <p>Schneider TM221M16R/G (Rung 0 a Rung 4): partida Y-Δ com %TM0 (5000 ms), pausa %TM1 (500 ms), emergência e câmera lenta 0,25×.</p>
+          <div class="hub-tags">
+            <span class="hub-tag">EcoStruxure</span>
+            <span class="hub-tag">Pausa 500 ms</span>
+            <span class="hub-tag">Câmera Lenta</span>
+          </div>
+        </button>
+
+        <button class="hub-card" onclick="openView('guia')">
+          <div class="hub-card-top">
+            <span class="hub-badge">MÓDULO 05</span>
+            <span class="hub-tag">CAMPO</span>
+          </div>
+          <h2>Guia Técnico e Calculadora</h2>
+          <p>Calculadora trifásica de corrente nominal (In), ajuste de relé térmico FT1 (1,0× e 0,58×), bornes IEC e checklist NBR 12188.</p>
+          <div class="hub-tags">
+            <span class="hub-tag">Calculadora In</span>
+            <span class="hub-tag">Bornes IEC</span>
+            <span class="hub-tag">Normas</span>
+          </div>
+        </button>
+      </div>
+
+      <div id="installBanner" class="install-banner hidden">
+        <div>
+          <strong>Instalar EletroSim Pro no celular</strong>
+          <div style="font-size:12px; color:var(--muted);">Roda em tela cheia e funciona 100% sem internet.</div>
+        </div>
+        <button id="btnInstallApp" class="btn btn-cyan btn-sm">Instalar App</button>
+      </div>
+
+      <div class="footer-note">
+        EletroSim Pro v1.0 • Execução 100% local (Offline PWA) • Padrões IEC 60617 / IEC 61131-3 / ABNT NBR 12188
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1: PARTIDA DIRETA COM REVERSÃO ==================== -->
+    <section id="view-rev" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Painel de Comando — Reversão</div>
+          <div class="lamps">
+            <span class="lamp"><span id="rev-l-k1" class="dot"></span>K1 Horário</span>
+            <span class="lamp"><span id="rev-l-k2" class="dot"></span>K2 Anti-horário</span>
+            <span class="lamp"><span id="rev-l-ft" class="dot"></span>Falha FT1</span>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button id="rev-q1" class="btn btn-toggle active" onclick="revToggleBreaker('q1')">Q1 Força: ON</button>
+          <button id="rev-q2" class="btn btn-toggle active" onclick="revToggleBreaker('q2')">Q2 Comando: ON</button>
+          <button class="btn btn-green" onclick="revPress('s1')">S1 Horário (↻)</button>
+          <button class="btn btn-cyan" onclick="revPress('s2')">S2 Anti-Horário (↺)</button>
+          <button class="btn btn-red" onclick="revPress('s0')">S0 Parada</button>
+          <button id="rev-ft" class="btn btn-amber" onclick="revToggleFault()">Simular FT1</button>
+        </div>
+        <div class="grid-4">
+          <div class="metric">
+            <div class="metric-label">Sentido / Estado</div>
+            <div id="rev-state" class="metric-val" style="font-size:15px;">PARADO</div>
+            <div id="rev-sub" class="metric-sub">Aguardando S1 ou S2</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Rotação</div>
+            <div id="rev-rpm" class="metric-val">0 RPM</div>
+            <div class="metric-sub">4 polos • 60 Hz</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Corrente Linha</div>
+            <div id="rev-amp" class="metric-val">0,0 A</div>
+            <div class="metric-sub">Motor 10 CV • 380 V</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Intertravamento</div>
+            <div id="rev-lock" class="metric-val" style="font-size:15px; color:#4ade80;">SEGURO</div>
+            <div class="metric-sub">K1(21-22) / K2(21-22)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="svg-toolbar">
+          <div class="card-title">Diagrama Força & Comando (IEC 60617)</div>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="zoomPan('rev-vp', 0.85)">Zoom −</button>
+            <button class="btn btn-sm" onclick="resetPan('rev-vp')">100%</button>
+            <button class="btn btn-sm" onclick="zoomPan('rev-vp', 1.2)">Zoom +</button>
+            <button class="btn btn-sm btn-cyan" onclick="toggleFull('rev-vp')">Tela Cheia</button>
+          </div>
+        </div>
+        <div id="rev-vp" class="svg-viewport" data-scale="1" data-tx="0" data-ty="0">
+          <button class="btn btn-red btn-sm close-fullscreen" onclick="toggleFull('rev-vp')">✕ Fechar</button>
+          <div class="svg-stage">
+            <svg viewBox="0 0 860 440" xmlns="http://www.w3.org/2000/svg">
+              <text x="195" y="22" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">CIRCUITO DE FORÇA (3~ 380V 60Hz)</text>
+              <text x="645" y="22" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">CIRCUITO DE COMANDO (220V)</text>
+              <line x1="430" y1="12" x2="430" y2="428" stroke="#2a3d5c" stroke-dasharray="6 4" stroke-width="1.5"/>
+
+              <line x1="40" y1="44" x2="390" y2="44" stroke="#ef4444" stroke-width="3"/>
+              <line x1="40" y1="62" x2="390" y2="62" stroke="#f59e0b" stroke-width="3"/>
+              <line x1="40" y1="80" x2="390" y2="80" stroke="#38bdf8" stroke-width="3"/>
+              <text x="20" y="48" fill="#fca5a5" font-size="12" font-weight="700">L1</text>
+              <text x="20" y="66" fill="#fde68a" font-size="12" font-weight="700">L2</text>
+              <text x="20" y="84" fill="#7dd3fc" font-size="12" font-weight="700">L3</text>
+
+              <line x1="110" y1="44" x2="110" y2="108" stroke="#ef4444" stroke-width="2.5"/>
+              <line x1="150" y1="62" x2="150" y2="108" stroke="#f59e0b" stroke-width="2.5"/>
+              <line x1="190" y1="80" x2="190" y2="108" stroke="#38bdf8" stroke-width="2.5"/>
+
+              <g class="comp-hit" onclick="inspect('rev-ins','Q1 — Disjuntor Motor / Tripolar','Protege o circuito de força contra curto-circuito. Bornes 1-3-5 (entrada) e 2-4-6 (saída).')">
+                <rect x="92" y="106" width="116" height="44" rx="6" fill="#131f35" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="72" y="133" fill="#e2e8f0" font-size="12" font-weight="700">Q1</text>
+                <line id="rev-q1-a" x1="110" y1="112" x2="110" y2="144" stroke="#22c55e" stroke-width="3"/>
+                <line id="rev-q1-b" x1="150" y1="112" x2="150" y2="144" stroke="#22c55e" stroke-width="3"/>
+                <line id="rev-q1-c" x1="190" y1="112" x2="190" y2="144" stroke="#22c55e" stroke-width="3"/>
+              </g>
+
+              <g id="rev-w-q1" stroke="#22c55e" stroke-width="2.5" fill="none">
+                <line x1="110" y1="150" x2="110" y2="192"/>
+                <line x1="150" y1="150" x2="150" y2="192"/>
+                <line x1="190" y1="150" x2="190" y2="192"/>
+                <polyline points="110,166 260,166 260,192"/>
+                <polyline points="150,174 300,174 300,192"/>
+                <polyline points="190,182 340,182 340,192"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('rev-ins','K1 — Contator Sentido Horário','Alimenta o motor na sequência direta L1-U1, L2-V1, L3-W1. Intertravado eletricamente com K2 pelo contato NF 21-22.')">
+                <rect x="92" y="192" width="116" height="46" rx="6" fill="#131f35" stroke="#475569" stroke-width="1.5" id="rev-k1-box"/>
+                <text x="68" y="220" fill="#e2e8f0" font-size="12" font-weight="700">K1</text>
+                <line id="rev-k1-p1" x1="110" y1="198" x2="100" y2="230" stroke="#94a3b8" stroke-width="3"/>
+                <line id="rev-k1-p2" x1="150" y1="198" x2="140" y2="230" stroke="#94a3b8" stroke-width="3"/>
+                <line id="rev-k1-p3" x1="190" y1="198" x2="180" y2="230" stroke="#94a3b8" stroke-width="3"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('rev-ins','K2 — Contator Sentido Anti-Horário','Inverte duas fases na saída (L1 vai para W1 e L3 vai para U1), invertendo o campo girante do motor trifásico.')">
+                <rect x="242" y="192" width="116" height="46" rx="6" fill="#131f35" stroke="#475569" stroke-width="1.5" id="rev-k2-box"/>
+                <text x="368" y="220" fill="#e2e8f0" font-size="12" font-weight="700">K2</text>
+                <line id="rev-k2-p1" x1="260" y1="198" x2="250" y2="230" stroke="#94a3b8" stroke-width="3"/>
+                <line id="rev-k2-p2" x1="300" y1="198" x2="290" y2="230" stroke="#94a3b8" stroke-width="3"/>
+                <line id="rev-k2-p3" x1="340" y1="198" x2="330" y2="230" stroke="#94a3b8" stroke-width="3"/>
+              </g>
+
+              <g id="rev-w-k1out" stroke="#475569" stroke-width="2.5" fill="none">
+                <line x1="110" y1="238" x2="110" y2="288"/>
+                <line x1="150" y1="238" x2="150" y2="288"/>
+                <line x1="190" y1="238" x2="190" y2="288"/>
+              </g>
+              <g id="rev-w-k2out" stroke="#475569" stroke-width="2.5" fill="none">
+                <polyline points="260,238 260,256 190,256"/>
+                <polyline points="300,238 300,266 150,266"/>
+                <polyline points="340,238 340,2
