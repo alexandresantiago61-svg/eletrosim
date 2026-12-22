@@ -1,20 +1,29 @@
 {
+  "id": "/eletrosim/",
   "name": "EletroSim Pro",
   "short_name": "EletroSim",
-  "description": "Simulador interativo de comandos elétricos e programação Ladder CLP.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Simulador interativo de comandos elétricos (IEC 60617), central duplex de ar medicinal (ABNT NBR 12188) e programação Ladder CLP.",
+  "start_url": "/eletrosim/",
+  "scope": "/eletrosim/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "lang": "pt",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["education", "utilities"],
   "icons": [
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
