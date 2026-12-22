@@ -451,4 +451,1710 @@
               <g id="rev-w-k2out" stroke="#475569" stroke-width="2.5" fill="none">
                 <polyline points="260,238 260,256 190,256"/>
                 <polyline points="300,238 300,266 150,266"/>
-                <polyline points="340,238 340,2
+                <polyline points="340,238 340,276 110,276"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('rev-ins','FT1 — Relé Térmico de Sobrecarga','Ajustado em 1,0 × In na partida direta (15,2 A para 10 CV / 380 V). Abre o contato NF 95-96 no comando em caso de sobrecarga.')">
+                <rect x="92" y="288" width="116" height="36" rx="6" fill="#131f35" stroke="#f59e0b" stroke-width="1.5" id="rev-ft-box"/>
+                <text x="64" y="311" fill="#fbbf24" font-size="12" font-weight="700">FT1</text>
+                <polyline points="110,292 104,300 116,308 110,318" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <polyline points="150,292 144,300 156,308 150,318" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                <polyline points="190,292 184,300 196,308 190,318" fill="none" stroke="#fbbf24" stroke-width="2"/>
+              </g>
+
+              <g id="rev-w-mot" stroke="#475569" stroke-width="2.5">
+                <line x1="110" y1="324" x2="128" y2="352"/>
+                <line x1="150" y1="324" x2="150" y2="346"/>
+                <line x1="190" y1="324" x2="172" y2="352"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('rev-ins','M1 — Motor de Indução Trifásico','Motor 10 CV, 380 V, 4 polos (1740 RPM). A inversão entre L1 e L3 inverte o sentido do fluxo girante no estator.')">
+                <circle cx="150" cy="382" r="36" fill="#131f35" stroke="#475569" stroke-width="3" id="rev-mot-ring"/>
+                <g id="rev-rotor" transform="rotate(0 150 382)">
+                  <line x1="150" y1="354" x2="150" y2="410" stroke="#38bdf8" stroke-width="2.5" opacity="0.5"/>
+                  <line x1="122" y1="382" x2="178" y2="382" stroke="#38bdf8" stroke-width="2.5" opacity="0.5"/>
+                </g>
+                <circle cx="150" cy="382" r="18" fill="#0b1220"/>
+                <text x="150" y="381" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">M</text>
+                <text x="150" y="394" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="middle">3~</text>
+                <text x="202" y="386" fill="#94a3b8" font-size="12" font-weight="700" id="rev-dir-txt">PARADO</text>
+              </g>
+
+              <line x1="465" y1="44" x2="825" y2="44" stroke="#ef4444" stroke-width="2.5"/>
+              <text x="450" y="48" fill="#fca5a5" font-size="11" font-weight="700">L1</text>
+              <line x1="465" y1="412" x2="825" y2="412" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="450" y="416" fill="#7dd3fc" font-size="11" font-weight="700">N</text>
+
+              <line x1="560" y1="44" x2="560" y2="66" stroke="#ef4444" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('rev-ins','Q2 — Disjuntor de Comando','Protege o circuito de comando monofásico (geralmente 2 A a 6 A, curva C).')">
+                <rect x="544" y="66" width="32" height="28" rx="4" fill="#131f35" stroke="#38bdf8" stroke-width="1.2"/>
+                <line id="rev-q2-l" x1="560" y1="68" x2="560" y2="92" stroke="#22c55e" stroke-width="2.5"/>
+                <text x="536" y="84" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="end">Q2</text>
+              </g>
+              <line id="rev-cw-1" x1="560" y1="94" x2="560" y2="112" stroke="#22c55e" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('rev-ins','FT1 (95-96) — Contato NF de Sobrecarga','Abre o circuito de comando imediatamente em caso de sobrecarga no motor.')">
+                <rect x="544" y="112" width="32" height="28" rx="4" fill="#131f35" stroke="#f59e0b" stroke-width="1.2"/>
+                <line id="rev-ft-c" x1="560" y1="114" x2="560" y2="138" stroke="#22c55e" stroke-width="2.5"/>
+                <text x="536" y="130" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="end">FT1 95-96</text>
+              </g>
+              <line id="rev-cw-2" x1="560" y1="140" x2="560" y2="156" stroke="#22c55e" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('rev-ins','S0 (1-2) — Botoeira de Parada NF','Botoeira vermelha normalmente fechada. Interrompe o selo de K1 ou K2 para parar o motor antes da reversão.')">
+                <rect x="544" y="156" width="32" height="26" rx="4" fill="#131f35" stroke="#ef4444" stroke-width="1.2"/>
+                <line x1="560" y1="158" x2="560" y2="180" stroke="#22c55e" stroke-width="2.5"/>
+                <text x="536" y="173" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="end">S0 (NF)</text>
+              </g>
+
+              <path id="rev-cw-rail" d="M560,182 L560,196 M520,196 L720,196 M520,196 L520,214 M586,196 L586,214 M680,196 L680,214 M746,196 L746,214" stroke="#22c55e" stroke-width="2" fill="none"/>
+
+              <g class="comp-hit" onclick="inspect('rev-ins','S1 (3-4) + Selo K1 (13-14)','Pulso em S1 energiza K1; o contato auxiliar 13-14 em paralelo mantém K1 ligado após soltar a botoeira.')">
+                <text x="508" y="232" fill="#86efac" font-size="10.5" font-weight="700" text-anchor="end">S1</text>
+                <line x1="520" y1="214" x2="512" y2="238" stroke="#94a3b8" stroke-width="2.5"/>
+                <text x="598" y="232" fill="#94a3b8" font-size="10.5" font-weight="700">K1 13-14</text>
+                <line id="rev-k1-seal" x1="586" y1="214" x2="578" y2="238" stroke="#94a3b8" stroke-width="2.5"/>
+              </g>
+              <path id="rev-cw-b1" d="M520,242 L520,256 L586,256 L586,242 M550,256 L550,276" stroke="#475569" stroke-width="2" fill="none"/>
+              <g class="comp-hit" onclick="inspect('rev-ins','K2 (21-22) — Intertravamento NF','Impede a energização da bobina K1 enquanto K2 estiver ligado, evitando curto-circuito entre fases L1 e L3.')">
+                <rect x="534" y="276" width="32" height="26" rx="4" fill="#131f35" stroke="#f59e0b" stroke-width="1.2"/>
+                <line id="rev-il-k2" x1="550" y1="278" x2="550" y2="300" stroke="#22c55e" stroke-width="2.5"/>
+                <text x="528" y="293" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="end">K2 21-22</text>
+              </g>
+              <line id="rev-cw-b1b" x1="550" y1="302" x2="550" y2="334" stroke="#475569" stroke-width="2"/>
+              <g class="comp-hit" onclick="inspect('rev-ins','Bobina K1 (A1-A2)','Energiza os contatos de força de K1 para giro horário.')">
+                <rect id="rev-coil-k1" x="528" y="334" width="44" height="34" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="550" y="356" fill="#f8fafc" font-size="12" font-weight="800" text-anchor="middle">K1</text>
+                <text x="576" y="344" fill="#94a3b8" font-size="9">A1</text>
+                <text x="576" y="366" fill="#94a3b8" font-size="9">A2</text>
+              </g>
+              <line x1="550" y1="368" x2="550" y2="412" stroke="#38bdf8" stroke-width="2"/>
+
+              <g class="comp-hit" onclick="inspect('rev-ins','S2 (3-4) + Selo K2 (13-14)','Pulso em S2 energiza K2 (se K1 estiver desligado); contato 13-14 retém o acionamento.')">
+                <text x="668" y="232" fill="#7dd3fc" font-size="10.5" font-weight="700" text-anchor="end">S2</text>
+                <line x1="680" y1="214" x2="672" y2="238" stroke="#94a3b8" stroke-width="2.5"/>
+                <text x="758" y="232" fill="#94a3b8" font-size="10.5" font-weight="700">K2 13-14</text>
+                <line id="rev-k2-seal" x1="746" y1="214" x2="738" y2="238" stroke="#94a3b8" stroke-width="2.5"/>
+              </g>
+              <path id="rev-cw-b2" d="M680,242 L680,256 L746,256 L746,242 M710,256 L710,276" stroke="#475569" stroke-width="2" fill="none"/>
+              <g class="comp-hit" onclick="inspect('rev-ins','K1 (21-22) — Intertravamento NF','Impede a energização de K2 enquanto K1 estiver atracado. Exige pressionar S0 antes de inverter o giro.')">
+                <rect x="694" y="276" width="32" height="26" rx="4" fill="#131f35" stroke="#f59e0b" stroke-width="1.2"/>
+                <line id="rev-il-k1" x1="710" y1="278" x2="710" y2="300" stroke="#22c55e" stroke-width="2.5"/>
+                <text x="688" y="293" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="end">K1 21-22</text>
+              </g>
+              <line id="rev-cw-b2b" x1="710" y1="302" x2="710" y2="334" stroke="#475569" stroke-width="2"/>
+              <g class="comp-hit" onclick="inspect('rev-ins','Bobina K2 (A1-A2)','Energiza os contatos de força de K2 com inversão de L1 e L3 para giro anti-horário.')">
+                <rect id="rev-coil-k2" x="688" y="334" width="44" height="34" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="710" y="356" fill="#f8fafc" font-size="12" font-weight="800" text-anchor="middle">K2</text>
+                <text x="736" y="344" fill="#94a3b8" font-size="9">A1</text>
+                <text x="736" y="366" fill="#94a3b8" font-size="9">A2</text>
+              </g>
+              <line x1="710" y1="368" x2="710" y2="412" stroke="#38bdf8" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div id="rev-ins" class="inspector">
+          <div class="inspector-title">Inspetor Técnico — Toque em qualquer componente do diagrama</div>
+          <div class="inspector-body">Experimente ligar S1 (Horário) e tentar acionar S2 diretamente: o contato NF K1(21-22) bloqueia a bobina de K2 até você pressionar S0.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PARTIDA ESTRELA-TRIÂNGULO ==================== -->
+    <section id="view-yd" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Painel de Comando — Estrela-Triângulo (Y-Δ)</div>
+          <div class="lamps">
+            <span class="lamp"><span id="yd-l-k1" class="dot"></span>K1 Principal</span>
+            <span class="lamp"><span id="yd-l-k3" class="dot"></span>K3 Estrela</span>
+            <span class="lamp"><span id="yd-l-k2" class="dot"></span>K2 Triângulo</span>
+            <span class="lamp"><span id="yd-l-ft" class="dot"></span>Falha FT1</span>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button id="yd-q1" class="btn btn-toggle active" onclick="ydToggle('q1')">Q1 Força: ON</button>
+          <button id="yd-q2" class="btn btn-toggle active" onclick="ydToggle('q2')">Q2 Cmd: ON</button>
+          <button class="btn btn-green" onclick="ydStart()">B1 Partir</button>
+          <button class="btn btn-red" onclick="ydStop()">B0 Parar</button>
+          <button id="yd-ft" class="btn btn-amber" onclick="ydToggleFault()">Simular FT1</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="ctrl-group">
+            <label>Potência do Motor</label>
+            <select id="yd-cv" onchange="ydUpdateParams()">
+              <option value="5">5 CV (3,7 kW)</option>
+              <option value="10">10 CV (7,5 kW)</option>
+              <option value="15" selected>15 CV (11 kW)</option>
+              <option value="25">25 CV (18,5 kW)</option>
+              <option value="40">40 CV (30 kW)</option>
+              <option value="50">50 CV (37 kW)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label>Tensão Nominal (Rede)</label>
+            <select id="yd-volt" onchange="ydUpdateParams()">
+              <option value="220">220 V (Motor 220/380 V)</option>
+              <option value="380" selected>380 V (Motor 380/660 V)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label>Temporizador KT1 (Estrela)</label>
+            <select id="yd-time" onchange="ydUpdateParams()">
+              <option value="3">3 segundos</option>
+              <option value="5" selected>5 segundos</option>
+              <option value="8">8 segundos</option>
+              <option value="12">12 segundos</option>
+              <option value="15">15 segundos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="metric">
+            <div class="metric-label">Estágio Atual</div>
+            <div id="yd-stage" class="metric-val" style="font-size:15px;">PARADO</div>
+            <div id="yd-timer-txt" class="metric-sub">KT1: 0,0 s / 5,0 s</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Corrente Linha</div>
+            <div id="yd-iline" class="metric-val">0,0 A</div>
+            <div id="yd-in-ref" class="metric-sub">In = 22,2 A</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Corrente no FT1</div>
+            <div id="yd-ift" class="metric-val">0,0 A</div>
+            <div id="yd-ft-adj" class="metric-sub">Ajuste 0,58×In = 12,9 A</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Rotação / Bobina</div>
+            <div id="yd-rpm" class="metric-val">0 RPM</div>
+            <div id="yd-vbob" class="metric-sub">0 V por bobina</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Curva Corrente × Tempo (Y-Δ vs Direta)</div>
+            <span class="hub-tag" style="color:#fbbf24;">Tracejado: Partida Direta</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="yd-chart" width="460" height="185"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Caixa de Ligação (6 Pontas)</div>
+            <span id="yd-box-badge" class="hub-tag">ABERTA</span>
+          </div>
+          <svg viewBox="0 0 360 190" style="width:100%; height:185px; background:#09101d; border-radius:10px; border:1px solid #2a3d5c;">
+            <line x1="75" y1="12" x2="75" y2="52" stroke="#ef4444" stroke-width="3"/>
+            <line x1="180" y1="12" x2="180" y2="52" stroke="#f59e0b" stroke-width="3"/>
+            <line x1="285" y1="12" x2="285" y2="52" stroke="#38bdf8" stroke-width="3"/>
+            <text x="62" y="26" fill="#fca5a5" font-size="11" font-weight="700">L1</text>
+            <text x="166" y="26" fill="#fde68a" font-size="11" font-weight="700">L2</text>
+            <text x="272" y="26" fill="#7dd3fc" font-size="11" font-weight="700">L3</text>
+
+            <line id="yd-bridge-y" x1="75" y1="138" x2="285" y2="138" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" opacity="0.1"/>
+            <g id="yd-bridge-d" stroke="#22c55e" stroke-width="7" stroke-linecap="round" opacity="0.1">
+              <line x1="75" y1="56" x2="75" y2="138"/>
+              <line x1="180" y1="56" x2="180" y2="138"/>
+              <line x1="285" y1="56" x2="285" y2="138"/>
+            </g>
+
+            <line x1="75" y1="56" x2="180" y2="138" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="180" y1="56" x2="285" y2="138" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="285" y1="56" x2="75" y2="138" stroke="#334155" stroke-width="2" stroke-dasharray="4 3"/>
+
+            <circle cx="75" cy="56" r="14" fill="#131f35" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="180" cy="56" r="14" fill="#131f35" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="285" cy="56" r="14" fill="#131f35" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="75" y="60" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">U1</text>
+            <text x="180" y="60" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">V1</text>
+            <text x="285" y="60" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">W1</text>
+
+            <circle cx="75" cy="138" r="14" fill="#131f35" stroke="#94a3b8" stroke-width="2.5"/>
+            <circle cx="180" cy="138" r="14" fill="#131f35" stroke="#94a3b8" stroke-width="2.5"/>
+            <circle cx="285" cy="138" r="14" fill="#131f35" stroke="#94a3b8" stroke-width="2.5"/>
+            <text x="75" y="142" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">W2</text>
+            <text x="180" y="142" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">U2</text>
+            <text x="285" y="142" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">V2</text>
+
+            <text id="yd-box-note" x="180" y="176" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Motor parado — contatos K1, K2 e K3 abertos</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="svg-toolbar">
+          <div class="card-title">Diagrama Força & Comando Y-Δ (IEC 60617)</div>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="zoomPan('yd-vp', 0.85)">Zoom −</button>
+            <button class="btn btn-sm" onclick="resetPan('yd-vp')">100%</button>
+            <button class="btn btn-sm" onclick="zoomPan('yd-vp', 1.2)">Zoom +</button>
+            <button class="btn btn-sm btn-cyan" onclick="toggleFull('yd-vp')">Tela Cheia</button>
+          </div>
+        </div>
+        <div id="yd-vp" class="svg-viewport" data-scale="1" data-tx="0" data-ty="0">
+          <button class="btn btn-red btn-sm close-fullscreen" onclick="toggleFull('yd-vp')">✕ Fechar</button>
+          <div class="svg-stage">
+            <svg viewBox="0 0 900 450" xmlns="http://www.w3.org/2000/svg">
+              <text x="220" y="22" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">FORÇA — ESTRELA-TRIÂNGULO (6 PONTAS)</text>
+              <text x="675" y="22" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">COMANDO — TEMPORIZAÇÃO E INTERTRAVAMENTO</text>
+              <line x1="455" y1="12" x2="455" y2="438" stroke="#2a3d5c" stroke-dasharray="6 4" stroke-width="1.5"/>
+
+              <line x1="32" y1="42" x2="425" y2="42" stroke="#ef4444" stroke-width="2.5"/>
+              <line x1="32" y1="58" x2="425" y2="58" stroke="#f59e0b" stroke-width="2.5"/>
+              <line x1="32" y1="74" x2="425" y2="74" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="14" y="46" fill="#fca5a5" font-size="11" font-weight="700">L1</text>
+              <text x="14" y="62" fill="#fde68a" font-size="11" font-weight="700">L2</text>
+              <text x="14" y="78" fill="#7dd3fc" font-size="11" font-weight="700">L3</text>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','Q1 — Disjuntor Geral de Força','Protege contra curto-circuito todo o ramo de K1, K2 e K3.')">
+                <rect x="70" y="96" width="96" height="36" rx="5" fill="#131f35" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="52" y="118" fill="#e2e8f0" font-size="11" font-weight="700">Q1</text>
+                <line x1="88" y1="42" x2="88" y2="132" stroke="#ef4444" stroke-width="2"/>
+                <line x1="118" y1="58" x2="118" y2="132" stroke="#f59e0b" stroke-width="2"/>
+                <line x1="148" y1="74" x2="148" y2="132" stroke="#38bdf8" stroke-width="2"/>
+              </g>
+
+              <g id="yd-w-bus" stroke="#22c55e" stroke-width="2" fill="none">
+                <line x1="88" y1="132" x2="88" y2="178"/>
+                <line x1="118" y1="132" x2="118" y2="178"/>
+                <line x1="148" y1="132" x2="148" y2="178"/>
+                <polyline points="88,146 218,146 218,178"/>
+                <polyline points="118,154 248,154 248,178"/>
+                <polyline points="148,162 278,162 278,178"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','K1 — Contator Principal (Linha)','Dimensionado para 58% da In (In / √3). Alimenta U1, V1 e W1 durante Estrela e Triângulo.')">
+                <rect id="yd-k1-box" x="70" y="178" width="96" height="44" rx="6" fill="#131f35" stroke="#475569" stroke-width="1.8"/>
+                <text x="52" y="205" fill="#e2e8f0" font-size="12" font-weight="700">K1</text>
+                <line id="yd-k1-c1" x1="88" y1="184" x2="80" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+                <line id="yd-k1-c2" x1="118" y1="184" x2="110" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+                <line id="yd-k1-c3" x1="148" y1="184" x2="140" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','K2 — Contator Triângulo (Δ)','Dimensionado para 58% da In. Fecha após KT1 e o tempo morto de 120 ms, aplicando tensão plena nas bobinas.')">
+                <rect id="yd-k2-box" x="200" y="178" width="96" height="44" rx="6" fill="#131f35" stroke="#475569" stroke-width="1.8"/>
+                <text x="248" y="172" fill="#4ade80" font-size="11" font-weight="700" text-anchor="middle">K2 (Δ)</text>
+                <line id="yd-k2-c1" x1="218" y1="184" x2="210" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+                <line id="yd-k2-c2" x1="248" y1="184" x2="240" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+                <line id="yd-k2-c3" x1="278" y1="184" x2="270" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','K3 — Contator Estrela (Y)','Dimensionado para 33% da In. Curto-circuita U2-V2-W2 na partida reduzindo corrente e conjugado para 1/3 da partida direta.')">
+                <line x1="346" y1="162" x2="406" y2="162" stroke="#f59e0b" stroke-width="3"/>
+                <line x1="346" y1="162" x2="346" y2="178" stroke="#f59e0b" stroke-width="2"/>
+                <line x1="376" y1="162" x2="376" y2="178" stroke="#f59e0b" stroke-width="2"/>
+                <line x1="406" y1="162" x2="406" y2="178" stroke="#f59e0b" stroke-width="2"/>
+                <rect id="yd-k3-box" x="328" y="178" width="96" height="44" rx="6" fill="#131f35" stroke="#475569" stroke-width="1.8"/>
+                <text x="376" y="154" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">K3 (Y)</text>
+                <line id="yd-k3-c1" x1="346" y1="184" x2="338" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+                <line id="yd-k3-c2" x1="376" y1="184" x2="368" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+                <line id="yd-k3-c3" x1="406" y1="184" x2="398" y2="216" stroke="#94a3b8" stroke-width="2.5"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','FT1 — Relé Térmico (Sob K1)','Por estar em série com as bobinas (ramo de K1), conduz corrente de fase: ajustar em 0,58 × In para proteger o motor em regime Δ.')">
+                <line id="yd-w-k1ft" x1="88" y1="222" x2="88" y2="262" stroke="#475569" stroke-width="2"/>
+                <line id="yd-w-k1ft2" x1="118" y1="222" x2="118" y2="262" stroke="#475569" stroke-width="2"/>
+                <line id="yd-w-k1ft3" x1="148" y1="222" x2="148" y2="262" stroke="#475569" stroke-width="2"/>
+                <rect id="yd-ft-box" x="70" y="262" width="96" height="32" rx="5" fill="#131f35" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="48" y="282" fill="#fbbf24" font-size="11" font-weight="700">FT1</text>
+                <text x="118" y="282" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle">0,58 × In</text>
+              </g>
+
+              <g id="yd-w-m1" stroke="#475569" stroke-width="2" fill="none">
+                <polyline points="88,294 88,334 152,356"/>
+                <polyline points="118,294 118,334 176,348"/>
+                <polyline points="148,294 148,334 200,348"/>
+              </g>
+              <g id="yd-w-m2" stroke="#475569" stroke-width="2" fill="none">
+                <polyline points="218,222 218,324 238,356"/>
+                <polyline points="248,222 248,332 252,368"/>
+                <polyline points="278,222 278,340 252,390"/>
+                <polyline points="346,222 346,312 218,312"/>
+                <polyline points="376,222 376,320 248,320"/>
+                <polyline points="406,222 406,328 278,328"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','Motor Trifásico 6 Pontas','Na partida (Y), cada bobina recebe V_linha / √3. Em regime (Δ), recebe tensão plena V_linha.')">
+                <circle id="yd-mot-ring" cx="200" cy="382" r="38" fill="#131f35" stroke="#475569" stroke-width="3"/>
+                <g id="yd-rotor" transform="rotate(0 200 382)">
+                  <line x1="200" y1="352" x2="200" y2="412" stroke="#38bdf8" stroke-width="2.5" opacity="0.5"/>
+                  <line x1="170" y1="382" x2="230" y2="382" stroke="#38bdf8" stroke-width="2.5" opacity="0.5"/>
+                </g>
+                <circle cx="200" cy="382" r="19" fill="#0b1220"/>
+                <text x="200" y="381" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="middle">M</text>
+                <text x="200" y="394" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="middle">3~ Y/Δ</text>
+              </g>
+
+              <line x1="480" y1="42" x2="875" y2="42" stroke="#ef4444" stroke-width="2.5"/>
+              <line x1="480" y1="418" x2="875" y2="418" stroke="#38bdf8" stroke-width="2.5"/>
+
+              <line x1="535" y1="42" x2="535" y2="178" stroke="#22c55e" stroke-width="2" id="yd-cw-spine"/>
+              <g class="comp-hit" onclick="inspect('yd-ins','Q2 + FT1(95-96) + B0(NF)','Cadeia de segurança em série no topo do comando. Qualquer abertura desliga K1, K2, K3 e KT1.')">
+                <rect x="518" y="56" width="34" height="22" rx="4" fill="#131f35" stroke="#38bdf8"/>
+                <text x="535" y="71" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Q2</text>
+                <rect x="518" y="90" width="34" height="22" rx="4" fill="#131f35" stroke="#f59e0b"/>
+                <text x="535" y="105" fill="#fbbf24" font-size="10" font-weight="700" text-anchor="middle">FT1</text>
+                <rect x="518" y="124" width="34" height="22" rx="4" fill="#131f35" stroke="#ef4444"/>
+                <text x="535" y="139" fill="#fca5a5" font-size="10" font-weight="700" text-anchor="middle">B0</text>
+              </g>
+
+              <path d="M535,178 L510,178 L510,206 L535,206 M535,178 L560,178 L560,206 L535,206" stroke="#94a3b8" stroke-width="2" fill="none" id="yd-cw-seal"/>
+              <text x="502" y="196" fill="#86efac" font-size="10" font-weight="700" text-anchor="end">B1</text>
+              <text x="568" y="196" fill="#94a3b8" font-size="10" font-weight="700">K1(13-14)</text>
+
+              <path id="yd-cw-run" d="M535,206 L535,232 M535,232 L835,232 M535,232 L535,342 M635,232 L635,342 M735,232 L735,264 M835,232 L835,264" stroke="#475569" stroke-width="2" fill="none"/>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','Ramo K3 — KT1(15-16) e K2(21-22)','K3 entra junto com K1 e cai assim que KT1 termina a contagem. Intertravado com K2(21-22).')">
+                <rect x="713" y="264" width="44" height="22" rx="4" fill="#131f35" stroke="#f59e0b"/>
+                <text x="735" y="279" fill="#fbbf24" font-size="9.5" font-weight="700" text-anchor="middle">KT1 NF</text>
+                <line x1="735" y1="286" x2="735" y2="304" stroke="#475569" stroke-width="2" id="yd-cw-k3mid"/>
+                <rect x="713" y="304" width="44" height="22" rx="4" fill="#131f35" stroke="#ef4444"/>
+                <text x="735" y="319" fill="#fca5a5" font-size="9.5" font-weight="700" text-anchor="middle">K2 NF</text>
+                <line x1="735" y1="326" x2="735" y2="342" stroke="#475569" stroke-width="2" id="yd-cw-k3end"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','Ramo K2 — KT1(15-18) e K3(21-22)','Após KT1 concluir e passar o tempo morto de 120 ms (K3 aberto), K2 fecha o triângulo.')">
+                <rect x="813" y="264" width="44" height="22" rx="4" fill="#131f35" stroke="#22c55e"/>
+                <text x="835" y="279" fill="#86efac" font-size="9.5" font-weight="700" text-anchor="middle">KT1 NA</text>
+                <line x1="835" y1="286" x2="835" y2="304" stroke="#475569" stroke-width="2" id="yd-cw-k2mid"/>
+                <rect x="813" y="304" width="44" height="22" rx="4" fill="#131f35" stroke="#ef4444"/>
+                <text x="835" y="319" fill="#fca5a5" font-size="9.5" font-weight="700" text-anchor="middle">K3 NF</text>
+                <line x1="835" y1="326" x2="835" y2="342" stroke="#475569" stroke-width="2" id="yd-cw-k2end"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('yd-ins','Bobina K1 (Principal)','Permanece energizada durante toda a partida em Estrela e operação em Triângulo.')">
+                <rect id="yd-coil-k1" x="513" y="342" width="44" height="34" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="535" y="363" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">K1</text>
+              </g>
+              <g class="comp-hit" onclick="inspect('yd-ins','Bobina KT1 — Temporizador Estrela-Triângulo','Conta o tempo de aceleração em Estrela e executa o tempo morto (120 ms) antes de acionar K2.')">
+                <rect id="yd-coil-kt1" x="613" y="342" width="44" height="34" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="635" y="363" fill="#fff" font-size="11.5" font-weight="800" text-anchor="middle">KT1</text>
+              </g>
+              <g class="comp-hit" onclick="inspect('yd-ins','Bobina K3 (Estrela)','Acionada na partida; desliga ao fim do tempo KT1.')">
+                <rect id="yd-coil-k3" x="713" y="342" width="44" height="34" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="735" y="363" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">K3</text>
+              </g>
+              <g class="comp-hit" onclick="inspect('yd-ins','Bobina K2 (Triângulo)','Acionada após KT1 e confirmação de abertura de K3.')">
+                <rect id="yd-coil-k2" x="813" y="342" width="44" height="34" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="835" y="363" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">K2</text>
+              </g>
+
+              <line x1="535" y1="376" x2="535" y2="418" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="635" y1="376" x2="635" y2="418" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="735" y1="376" x2="735" y2="418" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="835" y1="376" x2="835" y2="418" stroke="#38bdf8" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div id="yd-ins" class="inspector">
+          <div class="inspector-title">Inspetor Técnico — Estrela-Triângulo (IEC 60617)</div>
+          <div class="inspector-body">Toque em K1, K2, K3, KT1 ou FT1 para ver as regras práticas de dimensionamento e intertravamento.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CENTRAL DUPLEX AR MEDICINAL ==================== -->
+    <section id="view-duplex" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Central Duplex de Ar Comprimido (ABNT NBR 12188)</div>
+          <div class="lamps">
+            <span class="lamp"><span id="dx-l-m1" class="dot"></span>M1</span>
+            <span class="lamp"><span id="dx-l-m2" class="dot"></span>M2</span>
+            <span class="lamp"><span id="dx-l-blq" class="dot"></span>KT-BLQ</span>
+            <span class="lamp"><span id="dx-l-alm" class="dot"></span>Alarme</span>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="ctrl-group">
+            <label>Seletora do Painel</label>
+            <select id="dx-mode" onchange="dxUpdateMode()">
+              <option value="AUTO" selected>AUTOMÁTICO (Revezamento + Cascata)</option>
+              <option value="MAN1">MANUAL — Forçar M1</option>
+              <option value="MAN2">MANUAL — Forçar M2</option>
+              <option value="OFF">DESLIGADO (0)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label>Perfil de Consumo Hospitalar</label>
+            <select id="dx-demand">
+              <option value="220">Noturno (25% — 220 L/min)</option>
+              <option value="440" selected>Normal (50% — 440 L/min)</option>
+              <option value="740">Pico (75% — 740 L/min)</option>
+              <option value="980">Emergência (95% — 980 L/min)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label>Teste Rápido de Queda</label>
+            <button class="btn btn-cyan" onclick="dxDropPressure()">Simular Queda (5,5 bar)</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button id="dx-f1" class="btn btn-sm btn-amber" onclick="dxFault(1)">Falha M1 (FT1/TSH1)</button>
+          <button id="dx-f2" class="btn btn-sm btn-amber" onclick="dxFault(2)">Falha M2 (FT2/TSH2)</button>
+          <button id="dx-rff" class="btn btn-sm btn-red" onclick="dxToggleRff()">Falta de Fase (RFF)</button>
+          <button class="btn btn-sm btn-green" onclick="dxResetFaults()">RESET Falhas</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div class="metric">
+            <div class="metric-label">Pressão Reservatório</div>
+            <div id="dx-press" class="metric-val">7,20 bar</div>
+            <div class="metric-sub">P1: 6,5 | P2: 5,8 | Corte: 8,0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Compressor Líder</div>
+            <div id="dx-leader" class="metric-val">M1</div>
+            <div id="dx-cycles" class="metric-sub">Ciclos de rodízio: 0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Bloqueio Anti-Pico</div>
+            <div id="dx-blq" class="metric-val">LIVRE</div>
+            <div class="metric-sub">KT-BLQ: 4,0 s entre partidas</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Balanço de Vazão</div>
+            <div id="dx-flow" class="metric-val">0 / 440</div>
+            <div class="metric-sub">Entrega / Consumo (L/min)</div>
+          </div>
+        </div>
+
+        <div class="gauge-track">
+          <div id="dx-bar" class="gauge-fill" style="width:80%;"></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button id="dx-tab-syn" class="tab-btn active" onclick="dxSwitchTab('syn')">Sinótico</button>
+        <button id="dx-tab-diag" class="tab-btn" onclick="dxSwitchTab('diag')">Diagrama IEC</button>
+        <button id="dx-tab-lad" class="tab-btn" onclick="dxSwitchTab('lad')">Ladder ao Vivo</button>
+      </div>
+
+      <div id="dx-panel-syn" class="card">
+        <div class="svg-toolbar">
+          <div class="card-title">Sinótico da Central Duplex (600 L/min por unidade)</div>
+          <span id="dx-event" class="hub-tag">Operação estável</span>
+        </div>
+        <svg viewBox="0 0 820 310" style="width:100%; height:auto; max-height:310px; background:#09101d; border-radius:10px; border:1px solid #2a3d5c;">
+          <path id="dx-pipe1" d="M180,88 L350,88 L350,155 L420,155" stroke="#475569" stroke-width="8" fill="none" stroke-linejoin="round"/>
+          <path id="dx-pipe2" d="M180,222 L350,222 L350,155 L420,155" stroke="#475569" stroke-width="8" fill="none" stroke-linejoin="round"/>
+          <line x1="560" y1="155" x2="780" y2="155" stroke="#38bdf8" stroke-width="8"/>
+          <text x="690" y="138" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">REDE HOSPITALAR →</text>
+          <text id="dx-pipe-flow" x="690" y="182" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Consumo: 440 L/min</text>
+
+          <g class="comp-hit" onclick="inspect('dx-ins','Compressor M1 (600 L/min)','Partida Estrela-Triângulo (2,5 s em Y). Entrega 600 L/min em regime pleno; alterna liderança com M2 a cada ciclo completo.')">
+            <rect id="dx-m1-box" x="30" y="34" width="150" height="108" rx="12" fill="#131f35" stroke="#475569" stroke-width="2.5"/>
+            <text x="105" y="58" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="middle">COMPRESSOR M1</text>
+            <g id="dx-m1-spin" transform="rotate(0 70 98)">
+              <circle cx="70" cy="98" r="22" fill="#0b1220" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="70" y1="78" x2="70" y2="118" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="50" y1="98" x2="90" y2="98" stroke="#38bdf8" stroke-width="2.5"/>
+            </g>
+            <text id="dx-m1-st" x="135" y="96" fill="#94a3b8" font-size="12" font-weight="800" text-anchor="middle">PARADO</text>
+            <text id="dx-m1-role" x="135" y="114" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle">LÍDER</text>
+          </g>
+
+          <g class="comp-hit" onclick="inspect('dx-ins','Compressor M2 (600 L/min)','Atua como reserva imediata (cascata em P2 = 5,8 bar ou transferência automática em falha de M1) e assume como líder no ciclo seguinte.')">
+            <rect id="dx-m2-box" x="30" y="168" width="150" height="108" rx="12" fill="#131f35" stroke="#475569" stroke-width="2.5"/>
+            <text x="105" y="192" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="middle">COMPRESSOR M2</text>
+            <g id="dx-m2-spin" transform="rotate(0 70 232)">
+              <circle cx="70" cy="232" r="22" fill="#0b1220" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="70" y1="212" x2="70" y2="252" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="50" y1="232" x2="90" y2="232" stroke="#38bdf8" stroke-width="2.5"/>
+            </g>
+            <text id="dx-m2-st" x="135" y="230" fill="#94a3b8" font-size="12" font-weight="800" text-anchor="middle">PARADO</text>
+            <text id="dx-m2-role" x="135" y="248" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">RESERVA</text>
+          </g>
+
+          <g class="comp-hit" onclick="inspect('dx-ins','Reservatório Pulmão + Pressostatos P1/P2','P1 fecha em 6,5 bar (liga líder) e abre em 8,0 bar (corte e rodízio). P2 fecha em 5,8 bar (cascata do reserva) e abre em 7,6 bar.')">
+            <rect x="420" y="45" width="140" height="220" rx="50" fill="#131f35" stroke="#38bdf8" stroke-width="3"/>
+            <rect id="dx-tank-fill" x="426" y="100" width="128" height="158" rx="44" fill="rgba(56,189,248,0.22)"/>
+            <text x="490" y="135" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">RESERVATÓRIO</text>
+            <text id="dx-tank-txt" x="490" y="166" fill="#f8fafc" font-size="24" font-weight="800" text-anchor="middle">7,20</text>
+            <text x="490" y="185" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">bar</text>
+            <text id="dx-p1-ind" x="490" y="218" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">P1 (6,5): ABERTO</text>
+            <text id="dx-p2-ind" x="490" y="236" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">P2 (5,8): ABERTO</text>
+          </g>
+        </svg>
+      </div>
+
+      <div id="dx-panel-diag" class="card hidden">
+        <div class="svg-toolbar">
+          <div class="card-title">Diagrama de Comando — Revezamento e Cascata (IEC 60617)</div>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="zoomPan('dx-vp', 0.85)">Zoom −</button>
+            <button class="btn btn-sm" onclick="resetPan('dx-vp')">100%</button>
+            <button class="btn btn-sm" onclick="zoomPan('dx-vp', 1.2)">Zoom +</button>
+            <button class="btn btn-sm btn-cyan" onclick="toggleFull('dx-vp')">Tela Cheia</button>
+          </div>
+        </div>
+        <div id="dx-vp" class="svg-viewport" data-scale="1" data-tx="0" data-ty="0">
+          <button class="btn btn-red btn-sm close-fullscreen" onclick="toggleFull('dx-vp')">✕ Fechar</button>
+          <div class="svg-stage">
+            <svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg">
+              <line x1="30" y1="36" x2="830" y2="36" stroke="#ef4444" stroke-width="2.5"/>
+              <line x1="30" y1="368" x2="830" y2="368" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="14" y="40" fill="#fca5a5" font-size="11" font-weight="700">L1</text>
+              <text x="14" y="372" fill="#7dd3fc" font-size="11" font-weight="700">N</text>
+
+              <g class="comp-hit" onclick="inspect('dx-ins','RFF — Relé de Falta e Sequência de Fase','Monitora L1-L2-L3. Em falta ou inversão de fase, derruba o comando de ambos os compressores para proteger os motores.')">
+                <line x1="100" y1="36" x2="100" y2="76" stroke="#ef4444" stroke-width="2"/>
+                <rect id="dx-d-rff" x="62" y="76" width="76" height="32" rx="5" fill="#131f35" stroke="#22c55e" stroke-width="2"/>
+                <text x="100" y="96" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">RFF (OK)</text>
+                <line x1="100" y1="108" x2="100" y2="140" stroke="#22c55e" stroke-width="2" id="dx-d-bus1"/>
+                <line x1="100" y1="140" x2="740" y2="140" stroke="#22c55e" stroke-width="2" id="dx-d-bus2"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('dx-ins','P1 + KR-REV (Relé de Revezamento)','A cada abertura de P1 (ao atingir 8,0 bar), o relé de pulso KR-REV inverte qual motor será o líder do próximo ciclo.')">
+                <line x1="180" y1="140" x2="180" y2="184" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-p1" x="142" y="184" width="76" height="30" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="180" y="203" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">P1 (6,5 bar)</text>
+                <line x1="180" y1="214" x2="180" y2="294" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-rev" x="142" y="294" width="76" height="36" rx="5" fill="#131f35" stroke="#38bdf8" stroke-width="2"/>
+                <text x="180" y="316" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">KR-REV</text>
+                <line x1="180" y1="330" x2="180" y2="368" stroke="#38bdf8" stroke-width="2"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('dx-ins','P2 — Pressostato de Cascata (5,8 bar)','Se o consumo ultrapassar a vazão de 1 compressor e a pressão cair a 5,8 bar, P2 solicita o motor reserva em paralelo.')">
+                <line x1="340" y1="140" x2="340" y2="184" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-p2" x="302" y="184" width="76" height="30" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="340" y="203" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">P2 (5,8 bar)</text>
+                <line x1="340" y1="214" x2="340" y2="294" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-blq" x="302" y="294" width="76" height="36" rx="5" fill="#131f35" stroke="#f59e0b" stroke-width="2"/>
+                <text x="340" y="316" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">KT-BLQ 4s</text>
+                <line x1="340" y1="330" x2="340" y2="368" stroke="#38bdf8" stroke-width="2"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('dx-ins','Ramo M1 (FT1 / TSH1 → Partida Y-Δ M1)','Protegido por relé térmico FT1 e termostato de descarga TSH1. Em falha, desliga M1 e transfere demanda para M2.')">
+                <line x1="520" y1="140" x2="520" y2="184" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-ft1" x="480" y="184" width="80" height="30" rx="5" fill="#131f35" stroke="#22c55e" stroke-width="2"/>
+                <text x="520" y="203" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">FT1 / TSH1</text>
+                <line x1="520" y1="214" x2="520" y2="294" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-m1" x="480" y="294" width="80" height="36" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="520" y="316" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">CMD M1</text>
+                <line x1="520" y1="330" x2="520" y2="368" stroke="#38bdf8" stroke-width="2"/>
+              </g>
+
+              <g class="comp-hit" onclick="inspect('dx-ins','Ramo M2 (FT2 / TSH2 → Partida Y-Δ M2)','Protegido por FT2 e TSH2. Respeita o temporizador KT-BLQ (4 s) para evitar partida simultânea com M1.')">
+                <line x1="700" y1="140" x2="700" y2="184" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-ft2" x="660" y="184" width="80" height="30" rx="5" fill="#131f35" stroke="#22c55e" stroke-width="2"/>
+                <text x="700" y="203" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">FT2 / TSH2</text>
+                <line x1="700" y1="214" x2="700" y2="294" stroke="#94a3b8" stroke-width="2"/>
+                <rect id="dx-d-m2" x="660" y="294" width="80" height="36" rx="5" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="700" y="316" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">CMD M2</text>
+                <line x1="700" y1="330" x2="700" y2="368" stroke="#38bdf8" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="dx-panel-lad" class="card hidden">
+        <div class="card-title" style="margin-bottom:8px;">Lógica Ladder ao Vivo — Central Duplex</div>
+        <div id="dx-ladder-box" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; background:#09101d; border:1px solid var(--border); border-radius:10px; padding:12px; line-height:1.8; overflow-x:auto; white-space:pre;"></div>
+      </div>
+
+      <div id="dx-ins" class="inspector">
+        <div class="inspector-title">Inspetor Técnico — Central Duplex (ABNT NBR 12188)</div>
+        <div class="inspector-body">Cada compressor entrega 600 L/min (1200 L/min juntos), recuperando a pressão em todos os perfis. Clique em "Simular Queda (5,5 bar)" para observar o líder partir, o KT-BLQ contar 4 segundos e o reserva entrar em cascata.</div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CLP LADDER BS262 ==================== -->
+    <section id="view-clp" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">CLP_BS262 — Schneider TM221M16R/G</div>
+            <div style="font-size:11.5px; color:var(--muted);">EcoStruxure Machine Expert - Basic • Partida Y-Δ com Pausa de 500 ms</div>
+          </div>
+          <div class="btn-row">
+            <button id="clp-speed" class="btn btn-sm btn-cyan" onclick="clpToggleSpeed()">Velocidade: 1,0× (Real)</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn btn-green" onclick="clpPulseStart()">START_1 (%I0.1)</button>
+          <button class="btn btn-red" onclick="clpPulseStop()">STOP (%I0.0)</button>
+          <button id="clp-emerg" class="btn btn-emerg" onclick="clpToggleEmerg()">EMERGÊNCIA (%I0.2): LIVRE</button>
+        </div>
+
+        <div class="plc-box">
+          <div>
+            <div class="metric-label">Controlador TM221M16R/G — RUN</div>
+            <div class="plc-io-grid">
+              <span id="clp-led-i0" class="io-chip">IN0 STOP</span>
+              <span id="clp-led-i1" class="io-chip">IN1 START</span>
+              <span id="clp-led-i2" class="io-chip">IN2 EMERG</span>
+            </div>
+            <div class="plc-io-grid">
+              <span id="clp-led-q0" class="io-chip">Q0.0 K_PRINC</span>
+              <span id="clp-led-q1" class="io-chip">Q0.1 K_ESTR</span>
+              <span id="clp-led-q2" class="io-chip">Q0.2 K_TRIA</span>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-around; gap:10px;">
+            <div style="text-align:center;">
+              <svg viewBox="0 0 90 90" width="76" height="76">
+                <circle id="clp-mot-ring" cx="45" cy="45" r="36" fill="#131f35" stroke="#475569" stroke-width="3"/>
+                <g id="clp-rotor" transform="rotate(0 45 45)">
+                  <line x1="45" y1="14" x2="45" y2="76" stroke="#38bdf8" stroke-width="2.5" opacity="0.6"/>
+                  <line x1="14" y1="45" x2="76" y2="45" stroke="#38bdf8" stroke-width="2.5" opacity="0.6"/>
+                </g>
+                <circle cx="45" cy="45" r="16" fill="#0b1220"/>
+                <text x="45" y="49" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">M3~</text>
+              </svg>
+              <div id="clp-rpm" style="font-size:12px; font-weight:800; color:#f8fafc;">0 RPM</div>
+            </div>
+
+            <div style="text-align:center;">
+              <svg viewBox="0 0 96 86" width="84" height="76">
+                <g id="clp-wind-y" opacity="0.15">
+                  <line x1="48" y1="46" x2="48" y2="14" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="48" y1="46" x2="20" y2="68" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="48" y1="46" x2="76" y2="68" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="48" cy="46" r="5" fill="#fbbf24"/>
+                </g>
+                <g id="clp-wind-d" opacity="0.15">
+                  <polygon points="48,14 76,68 20,68" fill="none" stroke="#22c55e" stroke-width="4" stroke-linejoin="round"/>
+                </g>
+                <text x="48" y="10" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">U</text>
+                <text x="12" y="74" fill="#94a3b8" font-size="9" font-weight="700">V</text>
+                <text x="80" y="74" fill="#94a3b8" font-size="9" font-weight="700">W</text>
+              </svg>
+              <div id="clp-phase" style="font-size:11.5px; font-weight:800; color:#38bdf8;">PARADO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="svg-toolbar">
+          <div class="card-title">Diagrama Ladder (Rung 0 a Rung 4)</div>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="zoomPan('clp-vp', 0.85)">Zoom −</button>
+            <button class="btn btn-sm" onclick="resetPan('clp-vp')">100%</button>
+            <button class="btn btn-sm" onclick="zoomPan('clp-vp', 1.2)">Zoom +</button>
+            <button class="btn btn-sm btn-cyan" onclick="toggleFull('clp-vp')">Tela Cheia</button>
+          </div>
+        </div>
+        <div id="clp-vp" class="svg-viewport" style="height:470px;" data-scale="1" data-tx="0" data-ty="0">
+          <button class="btn btn-red btn-sm close-fullscreen" onclick="toggleFull('clp-vp')">✕ Fechar</button>
+          <div class="svg-stage">
+            <svg viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+              <line x1="70" y1="14" x2="70" y2="546" stroke="#22c55e" stroke-width="4"/>
+              <line x1="848" y1="14" x2="848" y2="546" stroke="#38bdf8" stroke-width="3"/>
+
+              <rect x="6" y="16" width="56" height="96" rx="4" fill="#15803d"/>
+              <text x="34" y="68" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">Rung 0</text>
+              <text x="84" y="28" fill="#94a3b8" font-size="10.5">Comando Geral / Contator Principal (K_PRINCIPAL)</text>
+
+              <line id="r0-s1" x1="70" y1="54" x2="128" y2="54" stroke="#22c55e" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 0 — STOP (%I0.0 NF)','Contato NF na lógica: um pulso em STOP derruba K_PRINCIPAL (%Q0.0) e zera imediatamente %TM0 e %TM1.')">
+                <text x="148" y="42" fill="#e2e8f0" font-size="9.5" text-anchor="middle">STOP</text>
+                <text x="148" y="72" fill="#94a3b8" font-size="9" text-anchor="middle">%I0.0</text>
+                <line x1="138" y1="44" x2="138" y2="64" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="158" y1="44" x2="158" y2="64" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="140" y1="62" x2="156" y2="46" stroke="#cbd5e1" stroke-width="2"/>
+                <rect id="c-r0-stop" x="141" y="47" width="14" height="14" fill="#22c55e" opacity="0.8"/>
+              </g>
+              <line id="r0-s2" x1="166" y1="54" x2="224" y2="54" stroke="#22c55e" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 0 — EMERGENCIA (%I0.2 NF)','Em série com STOP. Mantém todo o comando bloqueado enquanto o cogumelo estiver travado.')">
+                <text x="244" y="42" fill="#fca5a5" font-size="9.5" text-anchor="middle">EMERGENCIA</text>
+                <text x="244" y="72" fill="#94a3b8" font-size="9" text-anchor="middle">%I0.2</text>
+                <line x1="234" y1="44" x2="234" y2="64" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="254" y1="44" x2="254" y2="64" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="236" y1="62" x2="252" y2="46" stroke="#cbd5e1" stroke-width="2"/>
+                <rect id="c-r0-emerg" x="237" y="47" width="14" height="14" fill="#22c55e" opacity="0.8"/>
+              </g>
+              <line id="r0-s3" x1="262" y1="54" x2="320" y2="54" stroke="#22c55e" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 0 — START_1 (%I0.1) + Selo K_PRINCIPAL (%Q0.0)','Pulso em START_1 energiza %Q0.0; o contato paralelo de %Q0.0 mantém o comando selado após soltar o botão.')">
+                <text x="348" y="42" fill="#86efac" font-size="9.5" text-anchor="middle">START_1</text>
+                <text x="348" y="71" fill="#94a3b8" font-size="9" text-anchor="middle">%I0.1</text>
+                <line x1="338" y1="44" x2="338" y2="64" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="358" y1="44" x2="358" y2="64" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r0-start" x="341" y="47" width="14" height="14" fill="#22c55e" opacity="0"/>
+                <polyline id="r0-seal-w" points="306,54 306,96 338,96" fill="none" stroke="#475569" stroke-width="2.5"/>
+                <polyline id="r0-seal-w2" points="358,96 390,96 390,54" fill="none" stroke="#475569" stroke-width="2.5"/>
+                <line x1="338" y1="86" x2="338" y2="106" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="358" y1="86" x2="358" y2="106" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r0-seal" x="341" y="89" width="14" height="14" fill="#22c55e" opacity="0"/>
+                <text x="348" y="114" fill="#94a3b8" font-size="8.8" text-anchor="middle">K_PRINCIPAL %Q0.0</text>
+              </g>
+              <line id="r0-out" x1="366" y1="54" x2="764" y2="54" stroke="#475569" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Saída %Q0.0 — K_PRINCIPAL','Contator principal do motor. Mantém %TM0 contando e habilita K_ESTRELA e K_TRIANGULO.')">
+                <text x="790" y="40" fill="#e2e8f0" font-size="9.5" text-anchor="middle">K_PRINCIPAL</text>
+                <text x="790" y="72" fill="#94a3b8" font-size="9" text-anchor="middle">%Q0.0</text>
+                <path d="M778,44 Q770,54 778,64 M802,44 Q810,54 802,64" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+                <circle id="q-r0" cx="790" cy="54" r="7" fill="#22c55e" opacity="0"/>
+                <text id="t-r0" x="790" y="84" fill="#94a3b8" font-size="9" text-anchor="middle">False</text>
+              </g>
+              <line x1="812" y1="54" x2="848" y2="54" stroke="#38bdf8" stroke-width="2"/>
+
+              <rect x="6" y="124" width="56" height="92" rx="4" fill="#15803d"/>
+              <text x="34" y="174" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">Rung 1</text>
+              <text x="84" y="136" fill="#94a3b8" font-size="10.5">Temporizador de Partida Estrela (T_ESTRELA — 5000 ms)</text>
+
+              <line id="r1-s1" x1="70" y1="168" x2="138" y2="168" stroke="#22c55e" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 1 — K_PRINCIPAL (%Q0.0)','Dispara a contagem de %TM0 assim que o motor parte. Se cair antes de 5000 ms, %TM0 zera automaticamente.')">
+                <text x="148" y="156" fill="#e2e8f0" font-size="9.5" text-anchor="middle">K_PRINCIPAL</text>
+                <text x="148" y="186" fill="#94a3b8" font-size="9" text-anchor="middle">%Q0.0</text>
+                <line x1="138" y1="158" x2="138" y2="178" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="158" y1="158" x2="158" y2="178" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r1-kp" x="141" y="161" width="14" height="14" fill="#22c55e" opacity="0"/>
+              </g>
+              <line id="r1-out" x1="166" y1="168" x2="660" y2="168" stroke="#475569" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Bloco %TM0 — T_ESTRELA (TON, TB 1 ms, Preset 5000)','Ao atingir 5000 ms, o bit %TM0.Q vai a True, derrubando K_ESTRELA na Rung 2 e disparando %TM1 na Rung 3.')">
+                <rect id="b-tm0" x="660" y="138" width="160" height="72" rx="6" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="668" y="172" fill="#94a3b8" font-size="10" font-weight="700">IN</text>
+                <text x="812" y="172" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="end">Q</text>
+                <text x="740" y="154" fill="#fbbf24" font-size="11" font-weight="800" text-anchor="middle">T_ESTRELA (%TM0)</text>
+                <text x="740" y="170" fill="#cbd5e1" font-size="9.5" text-anchor="middle">TON • TB: 1 ms • Pre: 5000</text>
+                <rect x="676" y="180" width="128" height="8" rx="4" fill="#09101d"/>
+                <rect id="bar-tm0" x="676" y="180" width="0" height="8" rx="4" fill="#f59e0b"/>
+                <text id="val-tm0" x="740" y="202" fill="#f8fafc" font-size="10.5" font-weight="800" text-anchor="middle">0 / 5000 ms</text>
+              </g>
+              <line x1="820" y1="168" x2="848" y2="168" stroke="#38bdf8" stroke-width="2"/>
+
+              <rect x="6" y="226" width="56" height="86" rx="4" fill="#15803d"/>
+              <text x="34" y="272" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">Rung 2</text>
+              <text x="84" y="238" fill="#94a3b8" font-size="10.5">Contator Estrela (K_ESTRELA — %Q0.1)</text>
+
+              <line id="r2-s1" x1="70" y1="268" x2="138" y2="268" stroke="#22c55e" stroke-width="2.5"/>
+              <g>
+                <text x="148" y="256" fill="#e2e8f0" font-size="9.5" text-anchor="middle">K_PRINCIPAL</text>
+                <line x1="138" y1="258" x2="138" y2="278" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="158" y1="258" x2="158" y2="278" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r2-kp" x="141" y="261" width="14" height="14" fill="#22c55e" opacity="0"/>
+              </g>
+              <line id="r2-s2" x1="166" y1="268" x2="234" y2="268" stroke="#475569" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 2 — T_ESTRELA.Q (%TM0.Q NF)','Abre assim que passam 5000 ms, desligando K_ESTRELA antes de contar a pausa de 500 ms.')">
+                <text x="244" y="256" fill="#fbbf24" font-size="9.5" text-anchor="middle">T_ESTRELA.Q</text>
+                <text x="244" y="286" fill="#94a3b8" font-size="9" text-anchor="middle">%TM0.Q</text>
+                <line x1="234" y1="258" x2="234" y2="278" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="254" y1="258" x2="254" y2="278" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="236" y1="276" x2="252" y2="260" stroke="#cbd5e1" stroke-width="2"/>
+                <rect id="c-r2-tm0" x="237" y="261" width="14" height="14" fill="#22c55e" opacity="0.8"/>
+              </g>
+              <line id="r2-s3" x1="262" y1="268" x2="338" y2="268" stroke="#475569" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 2 — Intertravamento K_TRIANGULO (%Q0.2 NF)','Impede por software que K_ESTRELA ligue se K_TRIANGULO estiver acionado.')">
+                <text x="348" y="256" fill="#fca5a5" font-size="9.5" text-anchor="middle">K_TRIANGULO</text>
+                <text x="348" y="286" fill="#94a3b8" font-size="9" text-anchor="middle">%Q0.2</text>
+                <line x1="338" y1="258" x2="338" y2="278" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="358" y1="258" x2="358" y2="278" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="340" y1="276" x2="356" y2="260" stroke="#cbd5e1" stroke-width="2"/>
+                <rect id="c-r2-kt" x="341" y="261" width="14" height="14" fill="#22c55e" opacity="0.8"/>
+              </g>
+              <line id="r2-out" x1="366" y1="268" x2="764" y2="268" stroke="#475569" stroke-width="2.5"/>
+              <g>
+                <text x="790" y="254" fill="#fbbf24" font-size="9.5" text-anchor="middle">K_ESTRELA</text>
+                <text x="790" y="286" fill="#94a3b8" font-size="9" text-anchor="middle">%Q0.1</text>
+                <path d="M778,258 Q770,268 778,278 M802,258 Q810,268 802,278" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+                <circle id="q-r2" cx="790" cy="268" r="7" fill="#f59e0b" opacity="0"/>
+                <text id="t-r2" x="790" y="298" fill="#94a3b8" font-size="9" text-anchor="middle">False</text>
+              </g>
+              <line x1="812" y1="268" x2="848" y2="268" stroke="#38bdf8" stroke-width="2"/>
+
+              <rect x="6" y="322" width="56" height="92" rx="4" fill="#15803d"/>
+              <text x="34" y="372" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">Rung 3</text>
+              <text x="84" y="334" fill="#94a3b8" font-size="10.5">Temporizador de Pausa de Transição (T_PAUSA — 500 ms)</text>
+
+              <line id="r3-s1" x1="70" y1="368" x2="138" y2="368" stroke="#22c55e" stroke-width="2.5"/>
+              <g>
+                <text x="148" y="356" fill="#fbbf24" font-size="9.5" text-anchor="middle">T_ESTRELA.Q</text>
+                <line x1="138" y1="358" x2="138" y2="378" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="158" y1="358" x2="158" y2="378" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r3-tm0" x="141" y="361" width="14" height="14" fill="#22c55e" opacity="0"/>
+              </g>
+              <line id="r3-s2" x1="166" y1="368" x2="234" y2="368" stroke="#475569" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 3 — Confirmação K_ESTRELA (%Q0.1 NF)','Só inicia os 500 ms de pausa depois que %TM0.Q foi a 1 E K_ESTRELA confirmou desligamento, evitando curto na comutação.')">
+                <text x="244" y="356" fill="#e2e8f0" font-size="9.5" text-anchor="middle">K_ESTRELA</text>
+                <text x="244" y="386" fill="#94a3b8" font-size="9" text-anchor="middle">%Q0.1</text>
+                <line x1="234" y1="358" x2="234" y2="378" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="254" y1="358" x2="254" y2="378" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="236" y1="376" x2="252" y2="360" stroke="#cbd5e1" stroke-width="2"/>
+                <rect id="c-r3-ke" x="237" y="361" width="14" height="14" fill="#22c55e" opacity="0.8"/>
+              </g>
+              <line id="r3-out" x1="262" y1="368" x2="660" y2="368" stroke="#475569" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Bloco %TM1 — T_PAUSA (TON, TB 1 ms, Preset 500)','Mantém K_ESTRELA e K_TRIANGULO ambos desligados por 500 ms para extinção de arco antes da entrada em Triângulo.')">
+                <rect id="b-tm1" x="660" y="338" width="160" height="72" rx="6" fill="#131f35" stroke="#475569" stroke-width="2"/>
+                <text x="668" y="372" fill="#94a3b8" font-size="10" font-weight="700">IN</text>
+                <text x="812" y="372" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="end">Q</text>
+                <text x="740" y="354" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle">T_PAUSA (%TM1)</text>
+                <text x="740" y="370" fill="#cbd5e1" font-size="9.5" text-anchor="middle">TON • TB: 1 ms • Pre: 500</text>
+                <rect x="676" y="380" width="128" height="8" rx="4" fill="#09101d"/>
+                <rect id="bar-tm1" x="676" y="380" width="0" height="8" rx="4" fill="#38bdf8"/>
+                <text id="val-tm1" x="740" y="402" fill="#f8fafc" font-size="10.5" font-weight="800" text-anchor="middle">0 / 500 ms</text>
+              </g>
+              <line x1="820" y1="368" x2="848" y2="368" stroke="#38bdf8" stroke-width="2"/>
+
+              <rect x="6" y="424" width="56" height="118" rx="4" fill="#15803d"/>
+              <text x="34" y="486" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">Rung 4</text>
+              <text x="84" y="436" fill="#94a3b8" font-size="10.5">Contator Triângulo (K_TRIANGULO — %Q0.2)</text>
+
+              <line id="r4-s1" x1="70" y1="468" x2="138" y2="468" stroke="#22c55e" stroke-width="2.5"/>
+              <g>
+                <text x="148" y="456" fill="#e2e8f0" font-size="9.5" text-anchor="middle">K_PRINCIPAL</text>
+                <line x1="138" y1="458" x2="138" y2="478" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="158" y1="458" x2="158" y2="478" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r4-kp" x="141" y="461" width="14" height="14" fill="#22c55e" opacity="0"/>
+              </g>
+              <line id="r4-s2" x1="166" y1="468" x2="234" y2="468" stroke="#475569" stroke-width="2.5"/>
+              <g>
+                <text x="244" y="456" fill="#fca5a5" font-size="9.5" text-anchor="middle">K_ESTRELA</text>
+                <line x1="234" y1="458" x2="234" y2="478" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="254" y1="458" x2="254" y2="478" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="236" y1="476" x2="252" y2="460" stroke="#cbd5e1" stroke-width="2"/>
+                <rect id="c-r4-ke" x="237" y="461" width="14" height="14" fill="#22c55e" opacity="0.8"/>
+              </g>
+              <line id="r4-s3" x1="262" y1="468" x2="338" y2="468" stroke="#475569" stroke-width="2.5"/>
+              <g class="comp-hit" onclick="inspect('clp-ins','Rung 4 — T_PAUSA.Q (%TM1.Q) + Selo K_TRIANGULO (%Q0.2)','Após os 500 ms de pausa, %TM1.Q fecha e aciona %Q0.2, retido pelo selo enquanto %Q0.0 estiver ligado.')">
+                <text x="348" y="456" fill="#38bdf8" font-size="9.5" text-anchor="middle">T_PAUSA.Q</text>
+                <line x1="338" y1="458" x2="338" y2="478" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="358" y1="458" x2="358" y2="478" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r4-tm1" x="341" y="461" width="14" height="14" fill="#22c55e" opacity="0"/>
+                <polyline id="r4-seal-w" points="306,468 306,512 338,512" fill="none" stroke="#475569" stroke-width="2.5"/>
+                <polyline id="r4-seal-w2" points="358,512 390,512 390,468" fill="none" stroke="#475569" stroke-width="2.5"/>
+                <line x1="338" y1="502" x2="338" y2="522" stroke="#cbd5e1" stroke-width="2.5"/>
+                <line x1="358" y1="502" x2="358" y2="522" stroke="#cbd5e1" stroke-width="2.5"/>
+                <rect id="c-r4-seal" x="341" y="505" width="14" height="14" fill="#22c55e" opacity="0"/>
+                <text x="348" y="534" fill="#94a3b8" font-size="8.8" text-anchor="middle">K_TRIANGULO %Q0.2</text>
+              </g>
+              <line id="r4-out" x1="366" y1="468" x2="764" y2="468" stroke="#475569" stroke-width="2.5"/>
+              <g>
+                <text x="790" y="454" fill="#4ade80" font-size="9.5" text-anchor="middle">K_TRIANGULO</text>
+                <text x="790" y="486" fill="#94a3b8" font-size="9" text-anchor="middle">%Q0.2</text>
+                <path d="M778,458 Q770,468 778,478 M802,458 Q810,468 802,478" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+                <circle id="q-r4" cx="790" cy="468" r="7" fill="#22c55e" opacity="0"/>
+                <text id="t-r4" x="790" y="498" fill="#94a3b8" font-size="9" text-anchor="middle">False</text>
+              </g>
+              <line x1="812" y1="468" x2="848" y2="468" stroke="#38bdf8" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div id="clp-ins" class="inspector">
+          <div class="inspector-title">Inspetor Ladder — Projeto CLP_BS262 (UNISUAM)</div>
+          <div class="inspector-body">Ative "Velocidade: 0,25× (Câmera Lenta)" para acompanhar a pausa exata de 500 ms no bloco %TM1 com %Q0.1 e %Q0.2 ambos em False.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: GUIA TÉCNICO DE CAMPO ==================== -->
+    <section id="view-guia" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Calculadora de Motor Trifásico & Ajuste FT1</div>
+        </div>
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="ctrl-group">
+            <label>Potência (CV)</label>
+            <input id="calc-cv" type="number" step="0.5" min="0.5" max="500" value="15" oninput="calcMotor()">
+          </div>
+          <div class="ctrl-group">
+            <label>Tensão de Linha (V)</label>
+            <select id="calc-v" onchange="calcMotor()">
+              <option value="220">220 V</option>
+              <option value="380" selected>380 V</option>
+              <option value="440">440 V</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label>Rendimento (η)</label>
+            <input id="calc-eta" type="number" step="0.01" min="0.5" max="0.99" value="0.90" oninput="calcMotor()">
+          </div>
+          <div class="ctrl-group">
+            <label>Fator de Potência (cos φ)</label>
+            <input id="calc-fp" type="number" step="0.01" min="0.5" max="1.0" value="0.85" oninput="calcMotor()">
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="metric">
+            <div class="metric-label">Potência Elétrica</div>
+            <div id="calc-kw" class="metric-val">11,03 kW</div>
+            <div class="metric-sub">1 CV = 0,7355 kW</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Corrente Nominal (In)</div>
+            <div id="calc-in" class="metric-val">21,9 A</div>
+            <div class="metric-sub">I = P / (√3 · V · η · cosφ)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">FT1 Partida Direta</div>
+            <div id="calc-ftd" class="metric-val">21,9 A</div>
+            <div class="metric-sub">Ajuste em 1,00 × In</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">FT1 Estrela-Triângulo</div>
+            <div id="calc-fty" class="metric-val">12,7 A</div>
+            <div class="metric-sub">Sob K1: 0,58 × In (In/√3)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">Referência Rápida de Bornes (IEC 60617 / NBR)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Bornes</th><th>Função</th><th>Aplicação Prática</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>1-3-5 / 2-4-6</code></td><td>Contatos principais (força)</td><td>Entrada (ímpar) e saída (par) de disjuntores e contatores</td></tr>
+              <tr><td><code>13-14</code></td><td>Contato auxiliar NA</td><td>Contato de selo e sinalização de equipamento ligado</td></tr>
+              <tr><td><code>21-22</code></td><td>Contato auxiliar NF</td><td>Intertravamento elétrico entre K1/K2 ou K2/K3</td></tr>
+              <tr><td><code>95-96</code></td><td>Relé térmico NF</td><td>Em série no comando; abre e desliga em sobrecarga</td></tr>
+              <tr><td><code>97-98</code></td><td>Relé térmico NA</td><td>Aciona sinaleiro de falha / alarme de sobrecarga</td></tr>
+              <tr><td><code>A1-A2</code></td><td>Bobina de acionamento</td><td>Alimentação do contator ou temporizador</td></tr>
+              <tr><td><code>15-16 / 15-18</code></td><td>Comutador temporizado</td><td>15 comum, 16 NF (Estrela), 18 NA (Triângulo)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">Requisitos Críticos — Central Duplex (ABNT NBR 12188)</div>
+        <ul style="margin:0; padding-left:18px; color:#cbd5e1; line-height:1.7;">
+          <li><strong>Redundância obrigatória:</strong> a central deve suprir 100% da demanda de projeto mesmo com o compressor de maior capacidade fora de operação.</li>
+          <li><strong>Revezamento automático:</strong> alternância de liderança entre compressores para equalizar horímetros e desgaste mecânico.</li>
+          <li><strong>Bloqueio de partida simultânea:</strong> temporização entre partidas (<code>KT-BLQ</code>) evita somatório de correntes de partida na barra de emergência/gerador.</li>
+          <li><strong>Transferência por falha:</strong> atuação de térmico (<code>FT</code>), temperatura de descarga (<code>TSH</code>) ou pressão baixa aciona alarme e transfere imediatamente para o reserva.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let activeView = 'home';
+    let loopTimer = null;
+
+    const VIEW_META = {
+      home:   { title: 'EletroSim Pro', status: 'OFFLINE PRONTO', cls: '' },
+      rev:    { title: 'Partida Direta c/ Reversão', status: 'PARADO', cls: '' },
+      yd:     { title: 'Partida Estrela-Triângulo', status: 'PARADO', cls: '' },
+      duplex: { title: 'Central Duplex NBR 12188', status: 'AUTO', cls: 'run' },
+      clp:    { title: 'CLP Ladder — BS262', status: 'CPU RUN', cls: 'run' },
+      guia:   { title: 'Guia Técnico de Campo', status: 'REFERÊNCIA', cls: '' }
+    };
+
+    function setTopStatus(text, cls) {
+      const el = document.getElementById('topbarStatus');
+      el.textContent = text;
+      el.className = 'status-pill' + (cls ? ' ' + cls : '');
+    }
+
+    function openView(name) {
+      if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+      ['home','rev','yd','duplex','clp','guia'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+      });
+      activeView = name;
+      document.getElementById('btnBack').classList.toggle('hidden', name === 'home');
+      document.getElementById('topbarTitle').textContent = VIEW_META[name].title;
+      setTopStatus(VIEW_META[name].status, VIEW_META[name].cls);
+      window.scrollTo(0, 0);
+
+      if (name === 'rev')    { revRender(); loopTimer = setInterval(revTick, 50); }
+      if (name === 'yd')     { ydUpdateParams(); ydRender(); loopTimer = setInterval(ydTick, 50); }
+      if (name === 'duplex') { dxRender(); loopTimer = setInterval(dxTick, 100); }
+      if (name === 'clp')    { clpRender(); loopTimer = setInterval(clpTick, 50); }
+      if (name === 'guia')   { calcMotor(); }
+    }
+
+    function inspect(id, title, body) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.querySelector('.inspector-title').textContent = title;
+      box.querySelector('.inspector-body').textContent = body;
+    }
+
+    function applyTransform(vp) {
+      const s = parseFloat(vp.dataset.scale || '1');
+      const tx = parseFloat(vp.dataset.tx || '0');
+      const ty = parseFloat(vp.dataset.ty || '0');
+      const stage = vp.querySelector('.svg-stage');
+      if (stage) stage.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    }
+    function zoomPan(id, factor) {
+      const vp = document.getElementById(id);
+      let s = parseFloat(vp.dataset.scale || '1') * factor;
+      s = Math.max(0.7, Math.min(3.5, s));
+      vp.dataset.scale = s.toFixed(3);
+      applyTransform(vp);
+    }
+    function resetPan(id) {
+      const vp = document.getElementById(id);
+      vp.dataset.scale = '1'; vp.dataset.tx = '0'; vp.dataset.ty = '0';
+      applyTransform(vp);
+    }
+    function toggleFull(id) {
+      const vp = document.getElementById(id);
+      vp.classList.toggle('expanded');
+      resetPan(id);
+    }
+
+    function initViewports() {
+      document.querySelectorAll('.svg-viewport').forEach(vp => {
+        let dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+        let pinchDist = 0, pinchScale = 1;
+
+        vp.addEventListener('mousedown', e => {
+          if (e.target.closest('button')) return;
+          dragging = true; sx = e.clientX; sy = e.clientY;
+          stx = parseFloat(vp.dataset.tx || '0'); sty = parseFloat(vp.dataset.ty || '0');
+        });
+        window.addEventListener('mousemove', e => {
+          if (!dragging) return;
+          vp.dataset.tx = (stx + (e.clientX - sx)).toFixed(1);
+          vp.dataset.ty = (sty + (e.clientY - sy)).toFixed(1);
+          applyTransform(vp);
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        vp.addEventListener('touchstart', e => {
+          if (e.target.closest('button')) return;
+          if (e.touches.length === 1) {
+            dragging = true;
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+            stx = parseFloat(vp.dataset.tx || '0'); sty = parseFloat(vp.dataset.ty || '0');
+          } else if (e.touches.length === 2) {
+            dragging = false;
+            pinchDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            pinchScale = parseFloat(vp.dataset.scale || '1');
+          }
+        }, { passive: true });
+
+        vp.addEventListener('touchmove', e => {
+          if (e.touches.length === 1 && dragging) {
+            vp.dataset.tx = (stx + (e.touches[0].clientX - sx)).toFixed(1);
+            vp.dataset.ty = (sty + (e.touches[0].clientY - sy)).toFixed(1);
+            applyTransform(vp);
+          } else if (e.touches.length === 2 && pinchDist > 0) {
+            const d = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            const ns = Math.max(0.7, Math.min(3.5, pinchScale * (d / pinchDist)));
+            vp.dataset.scale = ns.toFixed(3);
+            applyTransform(vp);
+          }
+        }, { passive: true });
+
+        vp.addEventListener('touchend', () => { dragging = false; pinchDist = 0; });
+      });
+    }
+
+    // MODULE 1: REVERSÃO
+    const rev = { q1: true, q2: true, ft: false, k1: false, k2: false, rpm: 0, angle: 0, msg: 'Aguardando S1 ou S2' };
+
+    function revToggleBreaker(b) {
+      rev[b] = !rev[b];
+      if (!rev.q2) { rev.k1 = false; rev.k2 = false; }
+      revRender();
+    }
+    function revToggleFault() {
+      rev.ft = !rev.ft;
+      if (rev.ft) { rev.k1 = false; rev.k2 = false; rev.msg = 'Sobrecarga FT1 atuou (95-96 aberto)'; }
+      else { rev.msg = 'FT1 rearmado — pronto para partir'; }
+      revRender();
+    }
+    function revPress(btn) {
+      if (btn === 's0') {
+        rev.k1 = false; rev.k2 = false; rev.msg = 'Parada comandada por S0';
+      } else if (!rev.q2) {
+        rev.msg = 'Bloqueado: Disjuntor Q2 aberto';
+      } else if (rev.ft) {
+        rev.msg = 'Bloqueado: Rearme o relé térmico FT1';
+      } else if (btn === 's1') {
+        if (rev.k2) rev.msg = 'BLOQUEADO por K2(21-22)! Aperte S0 antes de reverter.';
+        else { rev.k1 = true; rev.msg = 'K1 selado por 13-14 (Sentido Horário)'; }
+      } else if (btn === 's2') {
+        if (rev.k1) rev.msg = 'BLOQUEADO por K1(21-22)! Aperte S0 antes de reverter.';
+        else { rev.k2 = true; rev.msg = 'K2 selado por 13-14 (Sentido Anti-horário)'; }
+      }
+      revRender();
+    }
+    function revTick() {
+      const powered = rev.q1 && (rev.k1 || rev.k2);
+      const target = powered ? (rev.k1 ? 1740 : -1740) : 0;
+      rev.rpm += (target - rev.rpm) * 0.14;
+      if (Math.abs(rev.rpm) < 5 && target === 0) rev.rpm = 0;
+      rev.angle = (rev.angle + rev.rpm * 0.012) % 360;
+      const rotor = document.getElementById('rev-rotor');
+      if (rotor) rotor.setAttribute('transform', `rotate(${rev.angle.toFixed(1)} 150 382)`);
+      document.getElementById('rev-rpm').textContent = Math.round(Math.abs(rev.rpm)) + ' RPM';
+      let amp = 0;
+      if (powered) {
+        const slip = Math.max(0, 1 - Math.abs(rev.rpm) / 1740);
+        amp = 15.2 * (1 + 5.2 * slip);
+      }
+      document.getElementById('rev-amp').textContent = amp.toFixed(1).replace('.', ',') + ' A';
+    }
+    function revRender() {
+      const bq1 = document.getElementById('rev-q1');
+      bq1.textContent = 'Q1 Força: ' + (rev.q1 ? 'ON' : 'OFF');
+      bq1.className = 'btn btn-toggle ' + (rev.q1 ? 'active' : 'tripped');
+      const bq2 = document.getElementById('rev-q2');
+      bq2.textContent = 'Q2 Comando: ' + (rev.q2 ? 'ON' : 'OFF');
+      bq2.className = 'btn btn-toggle ' + (rev.q2 ? 'active' : 'tripped');
+      const bft = document.getElementById('rev-ft');
+      bft.textContent = rev.ft ? 'Resetar FT1' : 'Simular FT1';
+      bft.className = 'btn ' + (rev.ft ? 'btn-red' : 'btn-amber');
+
+      document.getElementById('rev-l-k1').className = 'dot' + (rev.k1 ? ' on-green' : '');
+      document.getElementById('rev-l-k2').className = 'dot' + (rev.k2 ? ' on-cyan' : '');
+      document.getElementById('rev-l-ft').className = 'dot' + (rev.ft ? ' on-red' : '');
+
+      const st = document.getElementById('rev-state');
+      if (rev.ft) { st.textContent = 'FALHA FT1'; st.style.color = '#f87171'; setTopStatus('FALHA FT1', 'err'); }
+      else if (rev.k1 && rev.q1) { st.textContent = 'HORÁRIO ↻'; st.style.color = '#4ade80'; setTopStatus('K1 HORÁRIO', 'run'); }
+      else if (rev.k2 && rev.q1) { st.textContent = 'ANTI-HORÁRIO ↺'; st.style.color = '#38bdf8'; setTopStatus('K2 ANTI-HORÁRIO', 'run'); }
+      else if (rev.k1 || rev.k2) { st.textContent = 'CMD SEM FORÇA'; st.style.color = '#fbbf24'; setTopStatus('Q1 ABERTO', 'warn'); }
+      else { st.textContent = 'PARADO'; st.style.color = '#f8fafc'; setTopStatus('PARADO', ''); }
+
+      document.getElementById('rev-sub').textContent = rev.msg;
+      document.getElementById('rev-dir-txt').textContent = rev.k1 && rev.q1 ? '↻ HORÁRIO' : (rev.k2 && rev.q1 ? '↺ ANTI-HORÁRIO' : 'PARADO');
+
+      const cQ1 = rev.q1 ? '#22c55e' : '#475569';
+      ['rev-q1-a','rev-q1-b','rev-q1-c'].forEach(id => document.getElementById(id).setAttribute('stroke', cQ1));
+      document.getElementById('rev-w-q1').setAttribute('stroke', cQ1);
+
+      const k1On = rev.k1, k2On = rev.k2;
+      document.getElementById('rev-k1-box').setAttribute('stroke', k1On ? '#22c55e' : '#475569');
+      document.getElementById('rev-k2-box').setAttribute('stroke', k2On ? '#38bdf8' : '#475569');
+      document.getElementById('rev-k1-p1').setAttribute('x2', k1On ? 110 : 100);
+      document.getElementById('rev-k1-p2').setAttribute('x2', k1On ? 150 : 140);
+      document.getElementById('rev-k1-p3').setAttribute('x2', k1On ? 190 : 180);
+      document.getElementById('rev-k2-p1').setAttribute('x2', k2On ? 260 : 250);
+      document.getElementById('rev-k2-p2').setAttribute('x2', k2On ? 300 : 290);
+      document.getElementById('rev-k2-p3').setAttribute('x2', k2On ? 340 : 330);
+
+      document.getElementById('rev-w-k1out').setAttribute('stroke', (k1On && rev.q1) ? '#22c55e' : '#475569');
+      document.getElementById('rev-w-k2out').setAttribute('stroke', (k2On && rev.q1) ? '#38bdf8' : '#475569');
+      const motLive = rev.q1 && (k1On || k2On);
+      document.getElementById('rev-w-mot').setAttribute('stroke', motLive ? (k1On ? '#22c55e' : '#38bdf8') : '#475569');
+      document.getElementById('rev-mot-ring').setAttribute('stroke', rev.ft ? '#ef4444' : (motLive ? (k1On ? '#22c55e' : '#38bdf8') : '#475569'));
+
+      const cmdOk = rev.q2 && !rev.ft;
+      document.getElementById('rev-q2-l').setAttribute('stroke', rev.q2 ? '#22c55e' : '#ef4444');
+      document.getElementById('rev-ft-c').setAttribute('stroke', !rev.ft ? '#22c55e' : '#ef4444');
+      document.getElementById('rev-cw-rail').setAttribute('stroke', cmdOk ? '#22c55e' : '#475569');
+      document.getElementById('rev-k1-seal').setAttribute('x2', k1On ? 586 : 578);
+      document.getElementById('rev-k2-seal').setAttribute('x2', k2On ? 746 : 738);
+      document.getElementById('rev-il-k2').setAttribute('stroke', k2On ? '#ef4444' : '#22c55e');
+      document.getElementById('rev-il-k1').setAttribute('stroke', k1On ? '#ef4444' : '#22c55e');
+      document.getElementById('rev-coil-k1').setAttribute('fill', k1On ? '#15803d' : '#131f35');
+      document.getElementById('rev-coil-k2').setAttribute('fill', k2On ? '#0369a1' : '#131f35');
+      document.getElementById('rev-cw-b1b').setAttribute('stroke', k1On ? '#22c55e' : '#475569');
+      document.getElementById('rev-cw-b2b').setAttribute('stroke', k2On ? '#38bdf8' : '#475569');
+    }
+
+    // MODULE 2: ESTRELA-TRIÂNGULO
+    const yd = {
+      q1: true, q2: true, ft: false, stage: 'OFF',
+      elapsed: 0, deadMs: 0, tSet: 5, cv: 15, volt: 380, In: 22.2,
+      rpm: 0, angle: 0, iLine: 0, iFt: 0, history: []
+    };
+
+    function ydUpdateParams() {
+      yd.cv = parseFloat(document.getElementById('yd-cv').value);
+      yd.volt = parseFloat(document.getElementById('yd-volt').value);
+      yd.tSet = parseFloat(document.getElementById('yd-time').value);
+      const pW = yd.cv * 735.5;
+      yd.In = pW / (Math.sqrt(3) * yd.volt * 0.90 * 0.85);
+      document.getElementById('yd-in-ref').textContent = 'In = ' + yd.In.toFixed(1).replace('.', ',') + ' A';
+      document.getElementById('yd-ft-adj').textContent = 'Ajuste 0,58×In = ' + (yd.In * 0.58).toFixed(1).replace('.', ',') + ' A';
+      ydDrawChart();
+    }
+    function ydToggle(b) {
+      yd[b] = !yd[b];
+      if (!yd.q2) { yd.stage = 'OFF'; yd.elapsed = 0; }
+      ydRender();
+    }
+    function ydStart() {
+      if (!yd.q2 || yd.ft) return;
+      if (yd.stage === 'OFF') { yd.stage = 'STAR'; yd.elapsed = 0; yd.deadMs = 0; yd.history = []; }
+      ydRender();
+    }
+    function ydStop() { yd.stage = yd.ft ? 'FAULT' : 'OFF'; yd.elapsed = 0; yd.deadMs = 0; ydRender(); }
+    function ydToggleFault() { yd.ft = !yd.ft; yd.stage = yd.ft ? 'FAULT' : 'OFF'; yd.elapsed = 0; yd.deadMs = 0; ydRender(); }
+    function ydTick() {
+      const dt = 0.05;
+      if (yd.stage === 'STAR') {
+        yd.elapsed += dt;
+        if (yd.elapsed >= yd.tSet) { yd.stage = 'DEAD'; yd.deadMs = 0; }
+      } else if (yd.stage === 'DEAD') {
+        yd.deadMs += 50;
+        if (yd.deadMs >= 150) yd.stage = 'DELTA';
+      }
+
+      const live = yd.q1 && (yd.stage === 'STAR' || yd.stage === 'DELTA');
+      let targetRpm = 0;
+      if (yd.q1 && yd.stage === 'STAR') targetRpm = 1480;
+      else if (yd.q1 && yd.stage === 'DELTA') targetRpm = 1755;
+      else if (yd.stage === 'DEAD') targetRpm = yd.rpm * 0.99;
+
+      const rate = yd.stage === 'STAR' ? 0.055 : (yd.stage === 'DELTA' ? 0.14 : 0.07);
+      yd.rpm += (targetRpm - yd.rpm) * rate;
+      if (yd.rpm < 6 && targetRpm === 0) yd.rpm = 0;
+      yd.angle = (yd.angle + yd.rpm * 0.012) % 360;
+
+      if (!live) { yd.iLine = 0; yd.iFt = 0; }
+      else if (yd.stage === 'STAR') {
+        const slip = Math.max(0.05, 1 - yd.rpm / 1755);
+        yd.iLine = yd.In * (0.45 + 1.85 * slip);
+        yd.iFt = yd.iLine;
+      } else if (yd.stage === 'DELTA') {
+        const slip = Math.max(0, 1 - yd.rpm / 1755);
+        yd.iLine = yd.In * (1.0 + 3.2 * slip);
+        yd.iFt = yd.iLine / Math.sqrt(3);
+      }
+
+      if (yd.stage !== 'OFF' && yd.stage !== 'FAULT') {
+        yd.history.push(yd.iLine);
+        if (yd.history.length > 180) yd.history.shift();
+      }
+      ydRender();
+    }
+
+    function ydDrawChart() {
+      const cvs = document.getElementById('yd-chart');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const W = cvs.width, H = cvs.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#09101d'; ctx.fillRect(0, 0, W, H);
+
+      const maxI = yd.In * 7.2;
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+      for (let m = 1; m <= 6; m++) {
+        const y = H - 20 - (m * yd.In / maxI) * (H - 34);
+        ctx.beginPath(); ctx.moveTo(36, y); ctx.lineTo(W - 8, y); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.font = '10px monospace';
+        ctx.fillText(m + '×In', 4, y + 3);
+      }
+
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 90; i++) {
+        const t = i / 90;
+        const val = yd.In * (1 + 5.5 * Math.exp(-t * 4.5));
+        const x = 36 + t * (W - 48);
+        const y = H - 20 - (val / maxI) * (H - 34);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      if (yd.history.length > 1) {
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        yd.history.forEach((v, idx) => {
+          const x = 36 + (idx / 179) * (W - 48);
+          const y = H - 20 - (Math.min(v, maxI) / maxI) * (H - 34);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
+      ctx.fillText('Tempo (s) →', W - 70, H - 5);
+    }
+
+    function ydRender() {
+      const k1 = yd.stage === 'STAR' || yd.stage === 'DEAD' || yd.stage === 'DELTA';
+      const k3 = yd.stage === 'STAR';
+      const k2 = yd.stage === 'DELTA';
+
+      document.getElementById('yd-q1').textContent = 'Q1 Força: ' + (yd.q1 ? 'ON' : 'OFF');
+      document.getElementById('yd-q1').className = 'btn btn-toggle ' + (yd.q1 ? 'active' : 'tripped');
+      document.getElementById('yd-q2').textContent = 'Q2 Cmd: ' + (yd.q2 ? 'ON' : 'OFF');
+      document.getElementById('yd-q2').className = 'btn btn-toggle ' + (yd.q2 ? 'active' : 'tripped');
+      document.getElementById('yd-ft').textContent = yd.ft ? 'Resetar FT1' : 'Simular FT1';
+      document.getElementById('yd-ft').className = 'btn ' + (yd.ft ? 'btn-red' : 'btn-amber');
+
+      document.getElementById('yd-l-k1').className = 'dot' + (k1 ? ' on-green' : '');
+      document.getElementById('yd-l-k3').className = 'dot' + (k3 ? ' on-amber' : '');
+      document.getElementById('yd-l-k2').className = 'dot' + (k2 ? ' on-green' : '');
+      document.getElementById('yd-l-ft').className = 'dot' + (yd.ft ? ' on-red' : '');
+
+      const stEl = document.getElementById('yd-stage');
+      const mapStage = {
+        OFF:   ['PARADO', '#f8fafc', ''],
+        STAR:  ['ESTRELA (Y)', '#fbbf24', 'warn'],
+        DEAD:  ['TEMPO MORTO', '#38bdf8', 'warn'],
+        DELTA: ['TRIÂNGULO (Δ)', '#4ade80', 'run'],
+        FAULT: ['FALHA FT1', '#f87171', 'err']
+      };
+      const [label, col, pill] = mapStage[yd.stage];
+      stEl.textContent = label; stEl.style.color = col;
+      setTopStatus(label, pill);
+
+      document.getElementById('yd-timer-txt').textContent =
+        `KT1: ${Math.min(yd.elapsed, yd.tSet).toFixed(1).replace('.', ',')} s / ${yd.tSet.toFixed(1).replace('.', ',')} s`;
+      document.getElementById('yd-iline').textContent = yd.iLine.toFixed(1).replace('.', ',') + ' A';
+      document.getElementById('yd-ift').textContent = yd.iFt.toFixed(1).replace('.', ',') + ' A';
+      document.getElementById('yd-rpm').textContent = Math.round(yd.rpm) + ' RPM';
+      const vbob = !yd.q1 || (!k3 && !k2) ? 0 : (k3 ? yd.volt / Math.sqrt(3) : yd.volt);
+      document.getElementById('yd-vbob').textContent = Math.round(vbob) + ' V por bobina';
+
+      document.getElementById('yd-bridge-y').setAttribute('opacity', k3 ? '1' : '0.08');
+      document.getElementById('yd-bridge-d').setAttribute('opacity', k2 ? '1' : '0.08');
+      document.getElementById('yd-box-badge').textContent = k3 ? 'FECHAMENTO ESTRELA (Y)' : (k2 ? 'FECHAMENTO TRIÂNGULO (Δ)' : 'ABERTA');
+      document.getElementById('yd-box-note').textContent =
+        k3 ? 'K3 curto-circuita W2-U2-V2 (tensão por bobina = V/√3)' :
+        (k2 ? 'K2 fecha W2-U1, U2-V1, V2-W1 (tensão plena nas bobinas)' :
+        (yd.stage === 'DEAD' ? 'Tempo morto 120 ms — K3 e K2 abertos simultaneamente' : 'Motor parado — contatos K1, K2 e K3 abertos'));
+
+      const rEl = document.getElementById('yd-rotor');
+      if (rEl) rEl.setAttribute('transform', `rotate(${yd.angle.toFixed(1)} 200 382)`);
+      document.getElementById('yd-k1-box').setAttribute('stroke', k1 ? '#22c55e' : '#475569');
+      document.getElementById('yd-k2-box').setAttribute('stroke', k2 ? '#22c55e' : '#475569');
+      document.getElementById('yd-k3-box').setAttribute('stroke', k3 ? '#f59e0b' : '#475569');
+      ['yd-k1-c1','yd-k1-c2','yd-k1-c3'].forEach((id,i)=> document.getElementById(id).setAttribute('x2', k1 ? [88,118,148][i] : [80,110,140][i]));
+      ['yd-k2-c1','yd-k2-c2','yd-k2-c3'].forEach((id,i)=> document.getElementById(id).setAttribute('x2', k2 ? [218,248,278][i] : [210,240,270][i]));
+      ['yd-k3-c1','yd-k3-c2','yd-k3-c3'].forEach((id,i)=> document.getElementById(id).setAttribute('x2', k3 ? [346,376,406][i] : [338,368,398][i]));
+      const mCol = yd.ft ? '#ef4444' : (k2 && yd.q1 ? '#22c55e' : (k3 && yd.q1 ? '#f59e0b' : '#475569'));
+      document.getElementById('yd-mot-ring').setAttribute('stroke', mCol);
+      document.getElementById('yd-w-m1').setAttribute('stroke', (k1 && yd.q1) ? '#22c55e' : '#475569');
+      document.getElementById('yd-w-m2').setAttribute('stroke', (k2 && yd.q1) ? '#22c55e' : (k3 && yd.q1 ? '#f59e0b' : '#475569'));
+      document.getElementById('yd-cw-run').setAttribute('stroke', k1 ? '#22c55e' : '#475569');
+      document.getElementById('yd-coil-k1').setAttribute('fill', k1 ? '#15803d' : '#131f35');
+      document.getElementById('yd-coil-kt1').setAttribute('fill', k1 ? '#b45309' : '#131f35');
+      document.getElementById('yd-coil-k3').setAttribute('fill', k3 ? '#b45309' : '#131f35');
+      document.getElementById('yd-coil-k2').setAttribute('fill', k2 ? '#15803d' : '#131f35');
+
+      ydDrawChart();
+    }
+
+    // MODULE 3: CENTRAL DUPLEX (ABNT NBR 12188)
+    const dx = {
+      pressure: 7.20, p1On: false, p2On: false,
+      leader: 1, cycles: 0, mode: 'AUTO',
+      m1: { state: 'OFF', t: 0, fault: false, angle: 0 },
+      m2: { state: 'OFF', t: 0, fault: false, angle: 0 },
+      rffFault: false, ktBlq: 0,
+      eventMsg: 'Pressão nominal — aguardando demanda'
+    };
+
+    function dxSwitchTab(tab) {
+      ['syn','diag','lad'].forEach(t => {
+        document.getElementById('dx-panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('dx-tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+    function dxUpdateMode() { dx.mode = document.getElementById('dx-mode').value; dx.eventMsg = 'Modo alterado para ' + dx.mode; dxRender(); }
+    function dxDropPressure() { dx.pressure = 5.50; dx.p1On = true; dx.p2On = true; dx.eventMsg = 'Queda simulada para 5,50 bar — P1 e P2 acionados!'; dxRender(); }
+    function dxFault(n) {
+      const m = n === 1 ? dx.m1 : dx.m2;
+      m.fault = true; m.state = 'OFF'; m.t = 0;
+      dx.eventMsg = `FALHA em M${n} (FT${n}/TSH${n}) — transferindo para o reserva!`;
+      dxRender();
+    }
+    function dxToggleRff() {
+      dx.rffFault = !dx.rffFault;
+      if (dx.rffFault) { dx.m1.state = 'OFF'; dx.m2.state = 'OFF'; dx.eventMsg = 'ALARME: Falta de Fase (RFF) — central bloqueada!'; }
+      else { dx.eventMsg = 'Rede elétrica normalizada (RFF OK)'; }
+      dxRender();
+    }
+    function dxResetFaults() { dx.m1.fault = false; dx.m2.fault = false; dx.rffFault = false; dx.eventMsg = 'Falhas resetadas — central liberada'; dxRender(); }
+
+    function dxStartMotor(m, label) {
+      if (m.state === 'OFF' && !m.fault && !dx.rffFault && dx.ktBlq <= 0) {
+        m.state = 'STAR'; m.t = 0; dx.ktBlq = 4.0;
+        dx.eventMsg = `${label} partiu em Estrela (KT-BLQ ativado: 4,0 s)`;
+      }
+    }
+
+    function dxTick() {
+      const dt = 0.1;
+      const demand = parseFloat(document.getElementById('dx-demand').value);
+      if (dx.ktBlq > 0) dx.ktBlq = Math.max(0, dx.ktBlq - dt);
+
+      if (dx.pressure <= 6.50) dx.p1On = true;
+      if (dx.pressure >= 8.00 && dx.p1On) {
+        dx.p1On = false; dx.p2On = false;
+        dx.leader = dx.leader === 1 ? 2 : 1; dx.cycles += 1;
+        dx.eventMsg = `Corte em 8,0 bar — Rodízio concluído (Novo líder: M${dx.leader})`;
+      }
+      if (dx.pressure <= 5.80) dx.p2On = true;
+      if (dx.pressure >= 7.60) dx.p2On = false;
+
+      let want1 = false, want2 = false;
+      if (!dx.rffFault) {
+        if (dx.mode === 'MAN1') want1 = !dx.m1.fault;
+        else if (dx.mode === 'MAN2') want2 = !dx.m2.fault;
+        else if (dx.mode === 'AUTO') {
+          const leadM = dx.leader === 1 ? dx.m1 : dx.m2;
+          const lagM  = dx.leader === 1 ? dx.m2 : dx.m1;
+          const leadWant = dx.p1On && !leadM.fault;
+          const lagWant  = (dx.p2On || (dx.p1On && leadM.fault)) && !lagM.fault;
+          if (dx.leader === 1) { want1 = leadWant; want2 = lagWant; }
+          else { want2 = leadWant; want1 = lagWant; }
+        }
+      }
+
+      if (want1) dxStartMotor(dx.m1, 'M1'); else { dx.m1.state = 'OFF'; dx.m1.t = 0; }
+      if (want2) dxStartMotor(dx.m2, 'M2'); else { dx.m2.state = 'OFF'; dx.m2.t = 0; }
+
+      [dx.m1, dx.m2].forEach(m => {
+        if (m.state === 'STAR') { m.t += dt; if (m.t >= 2.5) m.state = 'DELTA'; m.angle = (m.angle + 16) % 360; }
+        else if (m.state === 'DELTA') { m.angle = (m.angle + 30) % 360; }
+      });
+
+      const q1 = dx.m1.state === 'DELTA' ? 600 : (dx.m1.state === 'STAR' ? 250 : 0);
+      const q2 = dx.m2.state === 'DELTA' ? 600 : (dx.m2.state === 'STAR' ? 250 : 0);
+      const supply = q1 + q2;
+      dx.pressure += ((supply - demand) / 600) * 0.55 * dt;
+      dx.pressure = Math.max(0, Math.min(8.6, dx.pressure));
+
+      dxRender(supply, demand);
+    }
+
+    function dxRender(supply = 0, demand = 440) {
+      const m1Run = dx.m1.state !== 'OFF';
+      const m2Run = dx.m2.state !== 'OFF';
+      const hasAlarm = dx.m1.fault || dx.m2.fault || dx.rffFault || dx.pressure < 5.2;
+
+      document.getElementById('dx-l-m1').className = 'dot' + (dx.m1.fault ? ' on-red' : (m1Run ? ' on-green' : ''));
+      document.getElementById('dx-l-m2').className = 'dot' + (dx.m2.fault ? ' on-red' : (m2Run ? ' on-green' : ''));
+      document.getElementById('dx-l-blq').className = 'dot' + (dx.ktBlq > 0 ? ' on-amber' : '');
+      document.getElementById('dx-l-alm').className = 'dot' + (hasAlarm ? ' on-red' : '');
+
+      setTopStatus(hasAlarm ? 'ALARME CENTRAL' : (m1Run && m2Run ? 'CASCATA M1+M2' : (m1Run ? 'M1 OPERANDO' : (m2Run ? 'M2 OPERANDO' : dx.mode))),
+        hasAlarm ? 'err' : (m1Run || m2Run ? 'run' : ''));
+
+      document.getElementById('dx-press').textContent = dx.pressure.toFixed(2).replace('.', ',') + ' bar';
+      document.getElementById('dx-leader').textContent = 'M' + dx.leader;
+      document.getElementById('dx-cycles').textContent = 'Ciclos de rodízio: ' + dx.cycles;
+      document.getElementById('dx-blq').textContent = dx.ktBlq > 0 ? dx.ktBlq.toFixed(1).replace('.', ',') + ' s' : 'LIVRE';
+      document.getElementById('dx-flow').textContent = `${supply} / ${demand}`;
+      document.getElementById('dx-bar').style.width = Math.min(100, (dx.pressure / 9.0) * 100).toFixed(1) + '%';
+      document.getElementById('dx-event').textContent = dx.eventMsg;
+
+      document.getElementById('dx-m1-spin').setAttribute('transform', `rotate(${dx.m1.angle} 70 98)`);
+      document.getElementById('dx-m2-spin').setAttribute('transform', `rotate(${dx.m2.angle} 70 232)`);
+      document.getElementById('dx-m1-box').setAttribute('stroke', dx.m1.fault ? '#ef4444' : (m1Run ? '#22c55e' : '#475569'));
+      document.getElementById('dx-m2-box').setAttribute('stroke', dx.m2.fault ? '#ef4444' : (m2Run ? '#22c55e' : '#475569'));
+      document.getElementById('dx-m1-st').textContent = dx.m1.fault ? 'FALHA' : (dx.m1.state === 'DELTA' ? 'CARGA (Δ)' : (dx.m1.state === 'STAR' ? 'PARTIDA (Y)' : 'PARADO'));
+      document.getElementById('dx-m2-st').textContent = dx.m2.fault ? 'FALHA' : (dx.m2.state === 'DELTA' ? 'CARGA (Δ)' : (dx.m2.state === 'STAR' ? 'PARTIDA (Y)' : 'PARADO'));
+      document.getElementById('dx-m1-role').textContent = dx.leader === 1 ? 'LÍDER' : 'RESERVA';
+      document.getElementById('dx-m2-role').textContent = dx.leader === 2 ? 'LÍDER' : 'RESERVA';
+      document.getElementById('dx-pipe1').setAttribute('stroke', m1Run ? '#22c55e' : '#475569');
+      document.getElementById('dx-pipe2').setAttribute('stroke', m2Run ? '#22c55e' : '#475569');
+      document.getElementById('dx-pipe-flow').textContent = `Consumo: ${demand} L/min`;
+      document.getElementById('dx-tank-txt').textContent = dx.pressure.toFixed(2).replace('.', ',');
+      const fillH = Math.max(10, Math.min(208, (dx.pressure / 8.5) * 208));
+      document.getElementById('dx-tank-fill').setAttribute('y', (259 - fillH).toFixed(1));
+      document.getElementById('dx-tank-fill').setAttribute('height', fillH.toFixed(1));
+      document.getElementById('dx-p1-ind').textContent = 'P1 (6,5): ' + (dx.p1On ? 'FECHADO' : 'ABERTO');
+      document.getElementById('dx-p2-ind').textContent = 'P2 (5,8): ' + (dx.p2On ? 'FECHADO' : 'ABERTO');
+
+      document.getElementById('dx-d-rff').setAttribute('stroke', dx.rffFault ? '#ef4444' : '#22c55e');
+      document.getElementById('dx-d-p1').setAttribute('stroke', dx.p1On ? '#22c55e' : '#475569');
+      document.getElementById('dx-d-p2').setAttribute('stroke', dx.p2On ? '#f59e0b' : '#475569');
+      document.getElementById('dx-d-blq').setAttribute('fill', dx.ktBlq > 0 ? '#b45309' : '#131f35');
+      document.getElementById('dx-d-ft1').setAttribute('stroke', dx.m1.fault ? '#ef4444' : '#22c55e');
+      document.getElementById('dx-d-ft2').setAttribute('stroke', dx.m2.fault ? '#ef4444' : '#22c55e');
+      document.getElementById('dx-d-m1').setAttribute('fill', m1Run ? '#15803d' : '#131f35');
+      document.getElementById('dx-d-m2').setAttribute('fill', m2Run ? '#15803d' : '#131f35');
+
+      const b = v => v ? '■' : ' ';
+      document.getElementById('dx-ladder-box').textContent =
+`Rung 0 (Segurança RFF):     |--[${b(!dx.rffFault)} RFF_OK]------------------------------------( %M0_LIB )--| ${!dx.rffFault}
+Rung 1 (Revezamento):       |--[${b(dx.p1On)} P1_6.5]--[↑ CORTE 8.0]--------[ FLIP-FLOP ]--( LIDER=M${dx.leader} )--|
+Rung 2 (Anti-Pico KT-BLQ):  |--[${b(dx.ktBlq > 0)} PARTIDA]---------------------[ TON 4,0s ]--( BLQ=${dx.ktBlq.toFixed(1)}s )--|
+Rung 3 (Comando M1):        |--[${b(!dx.rffFault)} %M0]--[${b(!dx.m1.fault)} FT1/TSH1]--[${b(dx.ktBlq<=0 || m1Run)} /BLQ]--( %Q0.0_M1 )--| ${m1Run} (${dx.m1.state})
+Rung 4 (Comando M2):        |--[${b(!dx.rffFault)} %M0]--[${b(!dx.m2.fault)} FT2/TSH2]--[${b(dx.ktBlq<=0 || m2Run)} /BLQ]--( %Q0.1_M2 )--| ${m2Run} (${dx.m2.state})`;
+    }
+
+    // MODULE 4: CLP LADDER BS262 (TM221M16R/G)
+    const clp = {
+      stopPulse: 0, startPulse: 0, emerg: false,
+      q0: false, q1: false, q2: false,
+      tm0Et: 0, tm0Q: false, tm1Et: 0, tm1Q: false,
+      slow: false, rpm: 0, angle: 0
+    };
+
+    function clpToggleSpeed() {
+      clp.slow = !clp.slow;
+      document.getElementById('clp-speed').textContent = clp.slow ? 'Velocidade: 0,25× (Câmera Lenta)' : 'Velocidade: 1,0× (Real)';
+    }
+    function clpPulseStart() { clp.startPulse = 4; }
+    function clpPulseStop()  { clp.stopPulse = 4; }
+    function clpToggleEmerg() {
+      clp.emerg = !clp.emerg;
+      const btn = document.getElementById('clp-emerg');
+      btn.textContent = clp.emerg ? 'EMERGÊNCIA (%I0.2): ACIONADA (Destravar)' : 'EMERGÊNCIA (%I0.2): LIVRE';
+      btn.classList.toggle('latched', clp.emerg);
+      clpRender();
+    }
+
+    function clpTick() {
+      const dtMs = clp.slow ? 12.5 : 50;
+      const iStop = clp.stopPulse > 0;
+      const iStart = clp.startPulse > 0;
+      const iEmerg = clp.emerg;
+      if (clp.stopPulse > 0) clp.stopPulse--;
+      if (clp.startPulse > 0) clp.startPulse--;
+
+      clp.q0 = (!iStop) && (!iEmerg) && (iStart || clp.q0);
+
+      if (clp.q0) { clp.tm0Et = Math.min(5000, clp.tm0Et + dtMs); clp.tm0Q = clp.tm0Et >= 5000; }
+      else { clp.tm0Et = 0; clp.tm0Q = false; }
+
+      clp.q1 = clp.q0 && (!clp.tm0Q) && (!clp.q2);
+
+      if (clp.tm0Q && !clp.q1) { clp.tm1Et = Math.min(500, clp.tm1Et + dtMs); clp.tm1Q = clp.tm1Et >= 500; }
+      else { clp.tm1Et = 0; clp.tm1Q = false; }
+
+      clp.q2 = clp.q0 && (!clp.q1) && (clp.tm1Q || clp.q2);
+
+      const target = clp.q0 ? (clp.q2 ? 1750 : (clp.q1 ? 1420 : clp.rpm * 0.995)) : 0;
+      clp.rpm += (target - clp.rpm) * (clp.slow ? 0.04 : 0.12);
+      if (clp.rpm < 6 && target === 0) clp.rpm = 0;
+      clp.angle = (clp.angle + clp.rpm * (clp.slow ? 0.004 : 0.012)) % 360;
+
+      clpRender(iStop, iStart, iEmerg);
+    }
+
+    function clpRender(iStop = false, iStart = false, iEmerg = clp.emerg) {
+      const setChip = (id, on, err) => {
+        document.getElementById(id).className = 'io-chip' + (err ? ' err' : (on ? ' on' : ''));
+      };
+      setChip('clp-led-i0', iStop, iStop);
+      setChip('clp-led-i1', iStart, false);
+      setChip('clp-led-i2', iEmerg, iEmerg);
+      setChip('clp-led-q0', clp.q0, false);
+      setChip('clp-led-q1', clp.q1, false);
+      setChip('clp-led-q2', clp.q2, false);
+
+      document.getElementById('clp-rotor').setAttribute('transform', `rotate(${clp.angle.toFixed(1)} 45 45)`);
+      document.getElementById('clp-rpm').textContent = Math.round(clp.rpm) + ' RPM';
+      document.getElementById('clp-wind-y').setAttribute('opacity', clp.q1 ? '1' : '0.12');
+      document.getElementById('clp-wind-d').setAttribute('opacity', clp.q2 ? '1' : '0.12');
+
+      const inPause = clp.q0 && clp.tm0Q && !clp.q1 && !clp.q2;
+      let phaseTxt = 'PARADO', phaseCol = '#94a3b8', pillCls = '';
+      if (iEmerg) { phaseTxt = 'EMERGÊNCIA'; phaseCol = '#f87171'; pillCls = 'err'; }
+      else if (clp.q1) { phaseTxt = 'ESTRELA (Y)'; phaseCol = '#fbbf24'; pillCls = 'warn'; }
+      else if (inPause) { phaseTxt = 'PAUSA 500 ms'; phaseCol = '#38bdf8'; pillCls = 'warn'; }
+      else if (clp.q2) { phaseTxt = 'TRIÂNGULO (Δ)'; phaseCol = '#4ade80'; pillCls = 'run'; }
+      document.getElementById('clp-phase').textContent = phaseTxt;
+      document.getElementById('clp-phase').style.color = phaseCol;
+      document.getElementById('clp-mot-ring').setAttribute('stroke', phaseCol);
+      setTopStatus(phaseTxt === 'PARADO' ? 'CPU RUN' : phaseTxt, pillCls || 'run');
+
+      const op = v => v ? '0.88' : '0';
+      const ln = v => v ? '#22c55e' : '#475569';
+      const r0PassStop = !iStop;
+      const r0PassEmerg = r0PassStop && !iEmerg;
+
+      document.getElementById('c-r0-stop').setAttribute('opacity', op(!iStop));
+      document.getElementById('c-r0-emerg').setAttribute('opacity', op(!iEmerg));
+      document.getElementById('c-r0-start').setAttribute('opacity', op(iStart));
+      document.getElementById('c-r0-seal').setAttribute('opacity', op(clp.q0));
+      document.getElementById('r0-s2').setAttribute('stroke', ln(r0PassStop));
+      document.getElementById('r0-s3').setAttribute('stroke', ln(r0PassEmerg));
+      document.getElementById('r0-seal-w').setAttribute('stroke', ln(r0PassEmerg));
+      document.getElementById('r0-seal-w2').setAttribute('stroke', ln(clp.q0));
+      document.getElementById('r0-out').setAttribute('stroke', ln(clp.q0));
+      document.getElementById('q-r0').setAttribute('opacity', op(clp.q0));
+      document.getElementById('t-r0').textContent = clp.q0 ? 'True' : 'False';
+      document.getElementById('t-r0').setAttribute('fill', clp.q0 ? '#4ade80' : '#94a3b8');
+
+      document.getElementById('c-r1-kp').setAttribute('opacity', op(clp.q0));
+      document.getElementById('r1-out').setAttribute('stroke', ln(clp.q0));
+      document.getElementById('b-tm0').setAttribute('stroke', clp.tm0Q ? '#22c55e' : (clp.q0 ? '#f59e0b' : '#475569'));
+      document.getElementById('bar-tm0').setAttribute('width', ((clp.tm0Et / 5000) * 128).toFixed(1));
+      document.getElementById('val-tm0').textContent = `${Math.round(clp.tm0Et)} / 5000 ms` + (clp.tm0Q ? ' ✓' : '');
+
+      document.getElementById('c-r2-kp').setAttribute('opacity', op(clp.q0));
+      document.getElementById('c-r2-tm0').setAttribute('opacity', op(!clp.tm0Q));
+      document.getElementById('c-r2-kt').setAttribute('opacity', op(!clp.q2));
+      document.getElementById('r2-s2').setAttribute('stroke', ln(clp.q0));
+      document.getElementById('r2-s3').setAttribute('stroke', ln(clp.q0 && !clp.tm0Q));
+      document.getElementById('r2-out').setAttribute('stroke', clp.q1 ? '#f59e0b' : '#475569');
+      document.getElementById('q-r2').setAttribute('opacity', op(clp.q1));
+      document.getElementById('t-r2').textContent = clp.q1 ? 'True' : 'False';
+      document.getElementById('t-r2').setAttribute('fill', clp.q1 ? '#fbbf24' : '#94a3b8');
+
+      const r3En = clp.tm0Q && !clp.q1;
+      document.getElementById('c-r3-tm0').setAttribute('opacity', op(clp.tm0Q));
+      document.getElementById('c-r3-ke').setAttribute('opacity', op(!clp.q1));
+      document.getElementById('r3-s2').setAttribute('stroke', ln(clp.tm0Q));
+      document.getElementById('r3-out').setAttribute('stroke', ln(r3En));
+      document.getElementById('b-tm1').setAttribute('stroke', clp.tm1Q ? '#22c55e' : (r3En ? '#38bdf8' : '#475569'));
+      document.getElementById('bar-tm1').setAttribute('width', ((clp.tm1Et / 500) * 128).toFixed(1));
+      document.getElementById('val-tm1').textContent = `${Math.round(clp.tm1Et)} / 500 ms` + (clp.tm1Q ? ' ✓' : '');
+
+      document.getElementById('c-r4-kp').setAttribute('opacity', op(clp.q0));
+      document.getElementById('c-r4-ke').setAttribute('opacity', op(!clp.q1));
+      document.getElementById('c-r4-tm1').setAttribute('opacity', op(clp.tm1Q));
+      document.getElementById('c-r4-seal').setAttribute('opacity', op(clp.q2));
+      document.getElementById('r4-s2').setAttribute('stroke', ln(clp.q0));
+      document.getElementById('r4-s3').setAttribute('stroke', ln(clp.q0 && !clp.q1));
+      document.getElementById('r4-seal-w').setAttribute('stroke', ln(clp.q0 && !clp.q1));
+      document.getElementById('r4-seal-w2').setAttribute('stroke', ln(clp.q2));
+      document.getElementById('r4-out').setAttribute('stroke', ln(clp.q2));
+      document.getElementById('q-r4').setAttribute('opacity', op(clp.q2));
+      document.getElementById('t-r4').textContent = clp.q2 ? 'True' : 'False';
+      document.getElementById('t-r4').setAttribute('fill', clp.q2 ? '#4ade80' : '#94a3b8');
+    }
+
+    // MODULE 5: CALCULADORA TRIFÁSICA
+    function calcMotor() {
+      const cv = Math.max(0.1, parseFloat(document.getElementById('calc-cv').value) || 1);
+      const v = parseFloat(document.getElementById('calc-v').value) || 380;
+      const eta = Math.max(0.3, Math.min(0.99, parseFloat(document.getElementById('calc-eta').value) || 0.9));
+      const fp = Math.max(0.3, Math.min(1.0, parseFloat(document.getElementById('calc-fp').value) || 0.85));
+      const kw = cv * 0.7355;
+      const In = (kw * 1000) / (Math.sqrt(3) * v * eta * fp);
+      const ftY = In / Math.sqrt(3);
+      document.getElementById('calc-kw').textContent = kw.toFixed(2).replace('.', ',') + ' kW';
+      document.getElementById('calc-in').textContent = In.toFixed(1).replace('.', ',') + ' A';
+      document.getElementById('calc-ftd').textContent = In.toFixed(1).replace('.', ',') + ' A';
+      document.getElementById('calc-fty').textContent = ftY.toFixed(1).replace('.', ',') + ' A';
+    }
+
+    // PWA INSTALL & SERVICE WORKER
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').classList.remove('hidden');
+    });
+    document.getElementById('btnInstallApp').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBanner').classList.add('hidden');
+    });
+
+    initViewports();
+    calcMotor();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
